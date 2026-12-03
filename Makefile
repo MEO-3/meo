@@ -1,4 +1,4 @@
-# Release packaging for the whole MEO 3 gateway (Java service + Rust BLE + Node-RED).
+# Release packaging for the whole MEO 3 gateway (Java service + Rust BLE).
 #
 # This repo owns no source: it builds the sibling repos, stages their artifacts
 # into one tree, and tars it. Sibling repos are expected next to this one.
@@ -7,12 +7,11 @@ VERSION  := $(shell cat VERSION)
 ARCH     ?= $(shell uname -m | sed 's/^x86_64$$/x86_64/; s/^aarch64$$/arm64/')
 
 SERVICE_DIR  ?= ../meo-edge
-NODERED_DIR  ?= ../node-red-meo
 
 STAGE := build/stage
 DIST  := build/dist
 
-.PHONY: help build-service build-ble build-node-red build stage dist dist-x86_64 dist-arm64 \
+.PHONY: help build-service build-ble build stage dist dist-x86_64 dist-arm64 \
         package deb deb-full deb-x86_64 deb-arm64 clean
 
 help:
@@ -22,18 +21,17 @@ help:
 	@echo "  make dist-x86_64     Package the linux-x86_64 bundle"
 	@echo "  make dist-arm64      Package the linux-arm64 bundle (cross-built BLE)"
 	@echo "  make package         Tar the staged tree (no component rebuild)"
-	@echo "  make stage           Assemble build/stage/meo-3 without tarring"
+	@echo "  make stage           Assemble build/stage/meo without tarring"
 	@echo ""
 	@echo "  make deb             Build the .deb for ARCH from the staged tree"
-	@echo "  make deb-x86_64      Build meo-3_<version>_amd64.deb"
-	@echo "  make deb-arm64       Build meo-3_<version>_arm64.deb"
+	@echo "  make deb-x86_64      Build meo_<version>_amd64.deb"
+	@echo "  make deb-arm64       Build meo_<version>_arm64.deb"
 	@echo "  make clean           Remove build output"
 	@echo ""
 	@echo "  make build-service   gradlew installDist in $(SERVICE_DIR)"
 	@echo "  make build-ble       Build the Rust BLE binary for ARCH"
-	@echo "  make build-node-red  npm run release in $(NODERED_DIR)"
 	@echo ""
-	@echo "Output: $(DIST)/meo-3-$(VERSION)-linux-$(ARCH).tar.gz"
+	@echo "Output: $(DIST)/meo-$(VERSION)-linux-$(ARCH).tar.gz"
 
 # --- component builds -------------------------------------------------------
 
@@ -57,22 +55,19 @@ else
 	$(MAKE) -C $(SERVICE_DIR) ble-x86-dist
 endif
 
-build-node-red:
-	cd $(NODERED_DIR) && npm run release
-
-build: build-service build-ble build-node-red
+build: build-service build-ble
 
 # --- staging & packaging ----------------------------------------------------
 
 stage:
 	ARCH=$(ARCH) VERSION=$(VERSION) SERVICE_DIR=$(SERVICE_DIR) \
-	NODERED_DIR=$(NODERED_DIR) STAGE=$(STAGE) scripts/stage.sh
+	STAGE=$(STAGE) scripts/stage.sh
 
 # package: tar the staged tree. dist: build the components first.
 package: stage
 	mkdir -p $(DIST)
-	tar -czf $(DIST)/meo-3-$(VERSION)-linux-$(ARCH).tar.gz -C $(STAGE) meo-3
-	@echo "packaged: $(DIST)/meo-3-$(VERSION)-linux-$(ARCH).tar.gz"
+	tar -czf $(DIST)/meo-$(VERSION)-linux-$(ARCH).tar.gz -C $(STAGE) meo
+	@echo "packaged: $(DIST)/meo-$(VERSION)-linux-$(ARCH).tar.gz"
 
 dist: build
 	$(MAKE) ARCH=$(ARCH) package

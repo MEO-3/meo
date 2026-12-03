@@ -1,10 +1,10 @@
 #!/bin/sh
-# meo-3 postinst: service user, runtime dirs, Node-RED deps, systemd units.
+# meo postinst: service user, runtime dirs, systemd units.
 set -e
 
-PREFIX=/opt/meo-3
-CONF=/etc/meo-3
-DATA=/var/lib/meo-3
+PREFIX=/opt/meo
+CONF=/etc/meo
+DATA=/var/lib/meo
 SVC_USER=meo
 
 case "$1" in
@@ -14,18 +14,8 @@ configure)
                 --gecos "MEO 3 gateway" "$SVC_USER"
     fi
 
-    mkdir -p "$DATA/node-red"
-    [ -e "$DATA/node-red/flows.json" ] \
-        || cp /usr/share/meo-3/flows.json "$DATA/node-red/flows.json"
+    mkdir -p "$DATA"
     chown -R "$SVC_USER":"$SVC_USER" "$DATA"
-
-    # node_modules is generated here, not shipped by dpkg (see postrm). All seven
-    # packed packages go in one npm call so the @node-red/* tarballs satisfy
-    # node-red's exact-version deps instead of the registry.
-    echo "Installing Node-RED dependencies (requires network)..."
-    cd "$PREFIX/node-red"
-    printf '{\n  "name": "meo-3-node-red",\n  "private": true\n}\n' > package.json
-    npm install --omit=dev --no-audit --no-fund ./modules/*.tgz
 
     # Never swallow this: without the broker nothing MEO does works, and a silent
     # failure here shipped a gateway that looked installed but could not talk.
@@ -35,14 +25,13 @@ configure)
     fi
 
     systemctl daemon-reload || true
-    deb-systemd-helper enable meo-ble.service meo-service.service meo-node-red.service || true
-    deb-systemd-invoke start meo-ble.service meo-service.service meo-node-red.service || true
+    deb-systemd-helper enable meo-ble.service meo-service.service || true
+    deb-systemd-invoke start meo-ble.service meo-service.service || true
 
     echo ""
     echo "MEO 3 installed."
-    echo "  Node-RED editor : http://$(hostname -I 2>/dev/null | awk '{print $1}'):1880"
     echo "  service API     : http://localhost:7070"
-    echo "  status          : meo-3 status"
+    echo "  status          : meo status"
     ;;
 abort-upgrade|abort-remove|abort-deconfigure) ;;
 esac

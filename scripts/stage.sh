@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
-# Assemble the release tree at $STAGE/meo-3 from the sibling repos' build output.
+# Assemble the release tree at $STAGE/meo from the sibling repos' build output.
 # Every lookup fails with the searched paths rather than producing a half tree.
 set -euo pipefail
 
 ARCH="${ARCH:?ARCH not set}"
 VERSION="${VERSION:?VERSION not set}"
 SERVICE_DIR="${SERVICE_DIR:?SERVICE_DIR not set}"
-NODERED_DIR="${NODERED_DIR:?NODERED_DIR not set}"
 STAGE="${STAGE:-build/stage}"
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ROOT="$STAGE/meo-3"
+ROOT="$STAGE/meo"
 
 case "$ARCH" in
     x86_64) BLE_CANDIDATES=("target/x86_64-unknown-linux-gnu/release" "target/release") ;;
@@ -21,7 +20,7 @@ esac
 die() { echo "stage: $*" >&2; exit 1; }
 
 rm -rf "$ROOT"
-mkdir -p "$ROOT"/{bin,service,node-red/modules,ble,config,systemd,data}
+mkdir -p "$ROOT"/{bin,service,ble,config,systemd,data}
 
 # --- Java service (installDist output: bin/ launcher + lib/*.jar) -----------
 JAVA_DIST="$SERVICE_DIR/build/install/meo-edge"
@@ -75,16 +74,6 @@ It was built against this host's glibc. Rebuild it with cross:
     fi
 fi
 
-# --- Node-RED: the packed module tarballs from `npm run release` ------------
-NR_MODULES="$NODERED_DIR/.dist/modules"
-[ -d "$NR_MODULES" ] || die "Node-RED release output missing: $NR_MODULES
-Build it first: (cd $NODERED_DIR && npm run release)"
-shopt -s nullglob
-tgz=("$NR_MODULES"/*.tgz)
-shopt -u nullglob
-[ ${#tgz[@]} -gt 0 ] || die "no .tgz packages in $NR_MODULES"
-cp -a "${tgz[@]}" "$ROOT/node-red/modules/"
-
 # --- payload (scripts, config presets, units) ------------------------------
 cp -a "$HERE/payload/bin/." "$ROOT/bin/"
 cp -a "$HERE/payload/config/." "$ROOT/config/"
@@ -112,4 +101,4 @@ echo "$VERSION" > "$ROOT/VERSION"
 printf 'version=%s\narch=linux-%s\nbuilt=%s\njava_runtime=%s\n' \
     "$VERSION" "$ARCH" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${JAVA_REQ:-17}" > "$ROOT/BUILD_INFO"
 
-echo "staged: $ROOT (version $VERSION, linux-$ARCH, ${#tgz[@]} node-red packages, needs java ${JAVA_REQ:-unknown})"
+echo "staged: $ROOT (version $VERSION, linux-$ARCH, needs java ${JAVA_REQ:-unknown})"

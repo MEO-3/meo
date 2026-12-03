@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Control the three MEO 3 gateway services.
+# Control the MEO 3 gateway services.
 #
 # Under systemd this drives the units. Extracted-and-run-in-place (no systemd,
 # no root) it launches the processes directly and tracks them in run/.
 set -euo pipefail
 
-UNITS=(meo-ble.service meo-service.service meo-node-red.service)
+UNITS=(meo-ble.service meo-service.service)
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RUN="$HERE/run"
 
@@ -15,20 +15,18 @@ use_systemd() {
         && systemctl cat meo-service.service >/dev/null 2>&1
 }
 
-usage() { echo "usage: meo-3 {start|stop|restart|status|logs}"; exit 1; }
+usage() { echo "usage: meo {start|stop|restart|status|logs}"; exit 1; }
 
 # --- direct (no systemd) ----------------------------------------------------
 conf() { echo "${MEO_CONF_DIR:-$HERE/config}"; }
 
 direct_start() {
-    mkdir -p "$RUN" "$HERE/data/node-red"
+    mkdir -p "$RUN" "$HERE/data"
     set -a; . "$(conf)/meo.env"; set +a
     : "${MEO_DATA_DIR:=$HERE/data}"; export MEO_DATA_DIR
 
     _spawn ble  "$HERE/ble/meo-helper"
     _spawn service "$HERE/service/bin/meo-edge"
-    _spawn node-red node "$HERE/node-red/node_modules/node-red/red.js" \
-        -s "$(conf)/settings.js" -u "$HERE/data/node-red"
     echo "started (logs in $RUN)"
 }
 
@@ -43,7 +41,7 @@ _spawn() {
 }
 
 direct_stop() {
-    for name in node-red service ble; do
+    for name in service ble; do
         local pf="$RUN/$name.pid"
         [ -f "$pf" ] || continue
         local pid; pid="$(cat "$pf")"
@@ -55,7 +53,7 @@ direct_stop() {
 }
 
 direct_status() {
-    for name in ble service node-red; do
+    for name in ble service; do
         local pf="$RUN/$name.pid"
         if [ -f "$pf" ] && kill -0 "$(cat "$pf")" 2>/dev/null; then
             echo "$name: running (pid $(cat "$pf"))"
@@ -71,7 +69,7 @@ if use_systemd; then
     case "$cmd" in
         start|stop|restart) sudo systemctl "$cmd" "${UNITS[@]}" ;;
         status)             systemctl --no-pager status "${UNITS[@]}" ;;
-        logs)               journalctl -f -u meo-ble -u meo-service -u meo-node-red ;;
+        logs)               journalctl -f -u meo-ble -u meo-service ;;
         *) usage ;;
     esac
 else

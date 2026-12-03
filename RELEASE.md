@@ -6,7 +6,7 @@ How a MEO 3 release is cut. `<VERSION>` below is the version in `VERSION` (no `v
 
 - [ ] `VERSION` holds the version being released. Artifact names come from it, so it must match the tag: `VERSION` = `0.1.0` → tag `v0.1.0`.
 - [ ] Sibling repos are committed and pushed — the release is built from their working trees, not from a tag, so anything uncommitted ships silently.
-- [ ] Build host has JDK 17–21 (`make build-service` refuses anything else), Node.js >= 22.9, `cross`, and podman/docker.
+- [ ] Build host has JDK 17–21 (`make build-service` refuses anything else), `cross`, and podman/docker.
 
 ## 2. Build all four artifacts
 
@@ -22,17 +22,17 @@ Expected in `build/dist/`:
 
 | file | |
 | --- | --- |
-| `meo-3-<VERSION>-linux-x86_64.tar.gz` | dev machines, any distro |
-| `meo-3-<VERSION>-linux-arm64.tar.gz` | Pi / Nano Pi / NEO One |
-| `meo-3_<VERSION>_amd64.deb` | Debian-family x86_64 |
-| `meo-3_<VERSION>_arm64.deb` | Debian-family arm64 |
+| `meo-<VERSION>-linux-x86_64.tar.gz` | dev machines, any distro |
+| `meo-<VERSION>-linux-arm64.tar.gz` | Pi / Nano Pi / NEO One |
+| `meo_<VERSION>_amd64.deb` | Debian-family x86_64 |
+| `meo_<VERSION>_arm64.deb` | Debian-family arm64 |
 | `SHA256SUMS` | |
 
 ## 3. Verify before publishing
 
-- [ ] `cat build/stage/meo-3/BUILD_INFO` — version, arch, and `java_runtime` are what you expect. `java_runtime` decides the deb's JRE dependency.
+- [ ] `cat build/stage/meo/BUILD_INFO` — version, arch, and `java_runtime` are what you expect. `java_runtime` decides the deb's JRE dependency.
 - [ ] Both BLE binaries are the right arch and stay under the glibc floor (`stage.sh` fails the build otherwise, but confirm it ran): `readelf -V <binary> | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1`
-- [ ] Install both debs on real hardware or in a clean container, confirm the editor opens and a device appears, then `apt purge` and confirm it is clean.
+- [ ] Install both debs on real hardware or in a clean container, confirm the services start and a device appears, then `apt purge` and confirm it is clean.
 
 ## 4. Tag and publish
 
@@ -62,7 +62,6 @@ Copy from here down, fill the placeholders, drop what does not apply.
 
 - Connect a MEO device over Bluetooth — no Wi-Fi setup on the device, no app.
 - Watch live readings from sensors as they happen.
-- Build automations by dragging blocks: when this changes, do that.
 - Send commands to devices and see their replies.
 - Everything runs on your own hardware. No account, no cloud, works offline once set up.
 
@@ -72,10 +71,10 @@ Copy from here down, fill the placeholders, drop what does not apply.
 
 | file | for |
 | --- | --- |
-| `meo-3_<VERSION>_arm64.deb` | Raspberry Pi / Nano Pi / NEO One (Debian-family) |
-| `meo-3_<VERSION>_amd64.deb` | x86_64 (Debian-family) |
-| `meo-3-<VERSION>-linux-arm64.tar.gz` | arm64, any distro or no root |
-| `meo-3-<VERSION>-linux-x86_64.tar.gz` | x86_64, any distro or no root |
+| `meo_<VERSION>_arm64.deb` | Raspberry Pi / Nano Pi / NEO One (Debian-family) |
+| `meo_<VERSION>_amd64.deb` | x86_64 (Debian-family) |
+| `meo-<VERSION>-linux-arm64.tar.gz` | arm64, any distro or no root |
+| `meo-<VERSION>-linux-x86_64.tar.gz` | x86_64, any distro or no root |
 
 Verify with `sha256sum -c SHA256SUMS`.
 
@@ -83,27 +82,22 @@ Verify with `sha256sum -c SHA256SUMS`.
 
 ```bash
 # Debian family
-sudo apt install ./meo-3_<VERSION>_arm64.deb
+sudo apt install ./meo_<VERSION>_arm64.deb
 
 # anywhere else, or without root
-tar -xzf meo-3-<VERSION>-linux-arm64.tar.gz
-sudo meo-3/bin/install.sh      # or: meo-3/bin/meo-3 start
+tar -xzf meo-<VERSION>-linux-arm64.tar.gz
+sudo meo/bin/install.sh      # or: meo/bin/meo start
 ```
-
-Open `http://<address>:1880` and start building. Everything is preconfigured.
 
 ### Requirements
 
-- **Node.js >= 22.9** — Debian 12 and Raspberry Pi OS Bookworm ship older, so add the NodeSource repository first: `curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt install nodejs`
 - **JRE \<N\>** — matches the JDK the service was built with; see `java_runtime` in `BUILD_INFO`.
 - **mosquitto**
-- **Network during install** — dependencies are resolved at install time.
 
 ### Known limitations
 
 <!-- Keep only what is true for this release. -->
 
-- Installing needs internet access; running afterwards does not.
 - <!-- e.g. requires openjdk-21, which Raspberry Pi OS Bookworm does not provide -->
 
 ### Verified on
