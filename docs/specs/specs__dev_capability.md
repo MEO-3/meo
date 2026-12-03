@@ -15,6 +15,7 @@ the next free number in its block.
 | `0`   | `generic`       | general     | `(-32768-32767)` | none    | 1     | read/write |
 | `1`   | `switch`        | general     | `(0-1)`          | none    | 1     | read/write |
 | `2`   | `button`        | general     | `(0-3)`          | none    | 1     | read       |
+| `3`   | `trigger`       | general     | `(0-1)`          | none    | 1     | write      |
 | `10`  | `brightness`    | light       | `(0-100)`        | `%`     | 1     | read/write |
 | `11`  | `hue`           | light       | `(0-360)`        | `deg`   | 1     | read/write |
 | `12`  | `saturation`    | light       | `(0-100)`        | `%`     | 1     | read/write |
@@ -44,4 +45,6 @@ Values with a meaning:
 - `switch`, `motion`: `1` is on / motion detected.
 - `contact`: `1` is open, `0` closed.
 - `button`: `0` released, `1` single press, `2` double press, `3` long press.
+- `trigger`: writing `1` performs the action once, e.g. a beep; it reads back `0`. Unlike a
+  level such as `volume`, it holds no state.
 - `speed`: the sign is the direction; negative is reverse.
