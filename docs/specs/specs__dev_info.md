@@ -1,8 +1,8 @@
-# MEO Open Specification: Device attributes
+# MEO Open Specification: Device info
 
-## Device attribute.
+## Device info field
 
-| Attribute       | Required | Meaning                                                                                                              |
+| Field           | Required | Meaning                                                                                                              |
 |-----------------|----------|----------------------------------------------------------------------------------------------------------------------|
 | `devId`         | yes      | Stable unique identity, assigned at provisioning; never renamed or reused                                            |
 | `name`          | no       | Human label given by the user; free text, may change                                                                 |
@@ -12,7 +12,8 @@
 | `transportType` | yes      | Physical link of the device; see [Transport type](#transport-type)                                                   |
 | `model`         | yes      | Product model set by the firmware                                                                                    |
 | `fwVersion`     | yes      | Firmware version reported by the device; `0.0.0` if unset                                                            |
-| `caps`          | yes      | Ordered list of the device's capability types; see [Capability](specs__dev_capability.md)                             |
+| `props`         | yes      | Ordered list of the device's property types and access; see [Property](specs__dev_prop.md)                           |
+| `acts`          | yes      | Ordered list of the device's action types; see [Action](specs__dev_act.md)                                           |
 
 ### Source
 
