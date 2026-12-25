@@ -1,5 +1,7 @@
 # MEO Open Specification: Device property
 
+Part of the common device model: every hub integration maps its devices to it.
+
 A property is a value the device holds or, with notify-only access, something that happens on
 the device.
 
@@ -53,8 +55,10 @@ the next free number in its block.
 | `31`  | `soil_moisture` | environment | `(0-100)`        | `%`     | 1     | `5`    |
 | `32`  | `co2`           | environment | `(0-10000)`      | `ppm`   | 1     | `5`    |
 | `33`  | `pm25`          | environment | `(0-1000)`       | `ug/m3` | 1     | `5`    |
+| `34`  | `pm10`          | environment | `(0-1000)`       | `ug/m3` | 1     | `5`    |
 | `40`  | `motion`        | presence    | `(0-1)`          | none    | 1     | `5`    |
 | `41`  | `contact`       | presence    | `(0-1)`          | none    | 1     | `5`    |
+| `42`  | `occupancy`     | presence    | `(0-1)`          | none    | 1     | `5`    |
 | `50`  | `angle`         | position    | `(0-360)`        | `deg`   | 1     | `7`    |
 | `51`  | `speed`         | position    | `(-100-100)`     | `%`     | 1     | `7`    |
 | `52`  | `distance`      | position    | `(0-32767)`      | `mm`    | 1     | `5`    |
@@ -64,6 +68,10 @@ the next free number in its block.
 | `71`  | `voltage`       | power       | `(0-32767)`      | `V`     | 0.01  | `5`    |
 | `72`  | `current`       | power       | `(-32768-32767)` | `A`     | 0.001 | `5`    |
 | `73`  | `power`         | power       | `(-32768-32767)` | `W`     | 1     | `5`    |
+| `74`  | `frequency`     | power       | `(0-32767)`      | `Hz`    | 0.01  | `5`    |
+| `80`  | `smoke`         | safety      | `(0-1)`          | none    | 1     | `5`    |
+| `81`  | `gas`           | safety      | `(0-1)`          | none    | 1     | `5`    |
+| `82`  | `water_leak`    | safety      | `(0-1)`          | none    | 1     | `5`    |
 
 A measured value and its target are separate types, e.g. `temperature` and `setpoint`.
 
@@ -71,5 +79,7 @@ Values with a meaning:
 
 - `switch`, `motion`: `1` is on / motion detected.
 - `contact`: `1` is open, `0` closed.
+- `occupancy`: `1` while someone is present, even if still.
+- `smoke`, `gas`, `water_leak`: `1` is detected.
 - `button`: `1` single press, `2` double press, `3` long press.
 - `speed`: the sign is the direction; negative is reverse.

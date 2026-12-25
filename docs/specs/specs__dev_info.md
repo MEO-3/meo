@@ -1,5 +1,7 @@
 # MEO Open Specification: Device info
 
+Part of the common device model: every hub integration maps its devices to it.
+
 ## Device info field
 
 | Field           | Required | Meaning                                                                                                              |
@@ -21,7 +23,6 @@
 |-----------|-------------------------------------------------|
 | `native`  | MEO device, talking to the edge directly        |
 | `esphome` | ESPHome device, through its native API          |
-| `z2m`     | Zigbee device, through the Zigbee2MQTT addon    |
 | `ha`      | Home Assistant entity, through the HA addon     |
 
 ### Transport type

@@ -22,5 +22,6 @@ make build   # meo-edge release binary for the host arch, via `cross`
 - [docs/specs/specs__dev_info.md](docs/specs/specs__dev_info.md) — device info
 - [docs/specs/specs__dev_prop.md](docs/specs/specs__dev_prop.md) — device properties
 - [docs/specs/specs__dev_act.md](docs/specs/specs__dev_act.md) — device actions
-- [docs/specs/specs__device_mqtt.md](docs/specs/specs__device_mqtt.md) — edge to device MQTT
+- [docs/specs/meo/specs__radio_proxy.md](docs/specs/meo/specs__radio_proxy.md) — radio proxy to hub MQTT
+- [docs/specs/meo/specs__device_mqtt.md](docs/specs/meo/specs__device_mqtt.md) — edge to device MQTT
 - [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md) — project layout and conventions

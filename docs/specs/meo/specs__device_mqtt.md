@@ -1,10 +1,13 @@
 # MEO Open Specification: Edge to device MQTT
 
-`{deviceId}` is the device's Wi-Fi MAC, lowercase hex without separators. Payloads are JSON.
+For MEO devices only: the protocol between the edge's `meo` integration and the device firmware.
+
+`{devId}` is the [`devId`](../specs__dev_info.md) the edge sent the device during provisioning, a
+lowercase UUID with hyphens. Payloads are JSON.
 
 ## Edge to device topic.
 
-### `meo/v1/device/{deviceId}/req`
+### `meo/v1/device/{devId}/req`
 
 - Direction: edge → device
 - Retained: no
@@ -35,7 +38,7 @@ Invoke an action:
 
 A message without a valid `seq` is dropped without a reply.
 
-### `meo/v1/device/{deviceId}/res`
+### `meo/v1/device/{devId}/res`
 
 - Direction: device → edge
 - Retained: no
@@ -58,7 +61,7 @@ Error reply; see [Error code](#error-code):
 {"seq": 4, "ok": false, "error": 2}
 ```
 
-### `meo/v1/device/{deviceId}/notify`
+### `meo/v1/device/{devId}/notify`
 
 - Direction: device → edge
 - Retained: no
