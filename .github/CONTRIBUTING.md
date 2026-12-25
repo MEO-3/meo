@@ -1,7 +1,7 @@
 # Contributing
 
 This is the MEO 3 platform specs and release packaging. It's one of four independent repos in the MEO 3 workspace
-(`meo-edge`, `meo-cloud`, `meo-arduino` firmware, `meo` packaging); commit in each separately.
+(`meo-edge`, `meo-cloud`, `meo-embedded` firmware, `meo` packaging); commit in each separately.
 
 The packaging is being redesigned: for now the `Makefile` only builds the meo-edge release binary
 (`make build`).
@@ -10,7 +10,7 @@ The packaging is being redesigned: for now the `Makefile` only builds the meo-ed
 
 - `Makefile` — `build` (meo-edge release binary for the host arch) and `clean`
 - `VERSION` — release version; artifact names come from it
-- `docs/specs/` — platform specs shared by meo-edge, meo-cloud and meo-arduino
+- `docs/specs/` — platform specs shared by meo-edge, meo-cloud and meo-embedded
 
 Build output goes to `build/`, which is gitignored.
 
