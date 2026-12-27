@@ -4,8 +4,9 @@ A radio proxy lends its radio to a hub that has none, such as a virtual hub. It 
 messages over MQTT; the hub interprets them.
 
 The proxy connects to the hub's broker, over TLS when that is outside its local network, with its
-own credentials, and may only use its own topics. `{proxyId}` is a lowercase UUID with hyphens,
-assigned at setup. Payloads are JSON.
+own credentials, and may only use its own topics. `{proxyId}` is an integer from `1` to `65535`,
+written in decimal without leading zeros, and unique on the broker. The hub's host assigns it at
+setup; `0` means none is set. Payloads are JSON.
 
 ## State
 
