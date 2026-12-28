@@ -4,13 +4,19 @@ A radio proxy lends its radio to a hub that has none, such as a virtual hub. It 
 messages over MQTT; the hub interprets them.
 
 The proxy connects to the hub's broker, over TLS when that is outside its local network, with its
-own credentials, and may only use its own topics. `{proxyId}` is an integer from `1` to `65535`,
-written in decimal without leading zeros, and unique on the broker. The hub's host assigns it at
-setup; `0` means none is set. Payloads are JSON.
+own credentials, and may only use its own topics. Its MQTT client ID is `{nodeId}:{proxyId}`.
+Payloads are JSON.
+
+- `{nodeId}`: the hub's ID, a UUID in lowercase with hyphens. It stays the same when the hub moves
+  to another host.
+- `{proxyId}`: an integer from `1` to `65535`, written in decimal without leading zeros, and unique
+  within the hub. The hub assigns it at setup; `0` means none is set.
+
+A proxy belongs to one hub.
 
 ## State
 
-`meo/v1/proxy/{proxyId}/state`: proxy → hub, retained. Published on every connect:
+`meo/v1/node/{nodeId}/proxy/{proxyId}/state`: proxy → hub, retained. Published on every connect:
 
 ```json
 {"online": true, "model": "NanoC6", "fwVersion": "1.0.0", "radios": ["zigbee"]}
@@ -28,7 +34,7 @@ unreachable. Joining is closed after boot.
 - `cluster`: cluster ID.
 - `data`: the raw ZCL or ZDO frame, in lowercase hex.
 
-### `meo/v1/proxy/{proxyId}/zigbee/req`
+### `meo/v1/node/{nodeId}/proxy/{proxyId}/zigbee/req`
 
 Hub → proxy, not retained.
 
@@ -41,7 +47,7 @@ Hub → proxy, not retained.
 `duration` is at most `254`. `seq` is a non-negative integer chosen by the hub; a message without
 a valid one is dropped.
 
-### `meo/v1/proxy/{proxyId}/zigbee/res`
+### `meo/v1/node/{nodeId}/proxy/{proxyId}/zigbee/res`
 
 Proxy → hub, not retained. Echoes `seq`:
 
@@ -60,7 +66,7 @@ The proxy takes one frame at a time per device, endpoint and cluster, and answer
 | `3`     | The device did not confirm receipt    |
 | `4`     | The proxy is busy or its radio failed |
 
-### `meo/v1/proxy/{proxyId}/zigbee/event`
+### `meo/v1/node/{nodeId}/proxy/{proxyId}/zigbee/event`
 
 Proxy → hub, not retained.
 
