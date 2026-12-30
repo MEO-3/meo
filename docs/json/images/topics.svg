@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 228" width="480" height="228" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
-  <title>The topic tree: device and node topics under meo/v1</title>
+  <title>The topic tree: device and hub topics under meo/v1</title>
   <text x="1" y="16" font-size="14" font-weight="600" fill="#171717" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">meo/v1/</text>
   <path d="M8 24V41H22" stroke="#a3a3a3" stroke-width="1.5" fill="none"/>
   <text x="28" y="46" font-size="14" font-weight="600" fill="#1d6fd8" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">device/{devId}/</text>
@@ -7,7 +7,7 @@
   <path d="M34 54V67H48" stroke="#a3a3a3" stroke-width="1.5" fill="none"/>
   <text x="54" y="72" font-size="14" font-weight="400" fill="#171717" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">req, res, notify</text>
   <path d="M8 24V107H22" stroke="#a3a3a3" stroke-width="1.5" fill="none"/>
-  <text x="28" y="112" font-size="14" font-weight="600" fill="#1d6fd8" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">node/{nodeId}/</text>
+  <text x="28" y="112" font-size="14" font-weight="600" fill="#1d6fd8" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">hub/{hubId}/</text>
   <text x="479" y="112" font-size="13" font-weight="400" fill="#666666" text-anchor="end">in MEO Cloud</text>
   <path d="M34 120V133H48" stroke="#a3a3a3" stroke-width="1.5" fill="none"/>
   <text x="54" y="138" font-size="14" font-weight="400" fill="#171717" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">proxy/{proxyId}/</text>

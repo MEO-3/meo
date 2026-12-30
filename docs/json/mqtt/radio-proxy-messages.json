@@ -13,7 +13,7 @@
     },
     {
       "type": "text",
-      "text": "All topics start with `meo/v1/node/{nodeId}/proxy/{proxyId}`. See [Topics and access](mqtt/topics-and-access)."
+      "text": "All topics start with `meo/v1/hub/{hubId}/proxy/{proxyId}`. See [Topics and access](mqtt/topics-and-access)."
     },
     { "type": "heading", "level": 2, "text": "State" },
     {
@@ -165,7 +165,7 @@
     { "type": "heading", "level": 2, "text": "Lost connection" },
     {
       "type": "text",
-      "text": "While the hub can't be reached, the proxy keeps the Zigbee network running, but it doesn't save messages for later. After it reconnects, the hub reads the values it needs again."
+      "text": "The proxy starts the Zigbee network once it is connected to Wi-Fi. If it loses the hub later, it keeps the network running, but it doesn't save messages for later. After it reconnects, the hub reads the values it needs again."
     }
   ]
 }

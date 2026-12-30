@@ -178,11 +178,6 @@
       "text": "Virtual hubs and radio proxies prove who they are with a certificate, and their connection to MEO Cloud is encrypted. See [Topics and access](mqtt/topics-and-access)."
     },
     {
-      "type": "note",
-      "style": "tip",
-      "text": "In topics and certificates, a hub is called a node."
-    },
-    {
       "type": "heading",
       "level": 2,
       "text": "Next steps"
