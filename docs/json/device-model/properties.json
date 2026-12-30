@@ -1,30 +1,46 @@
 {
   "title": "Properties",
+  "description": "Values of a device that you can read, change or watch.",
   "blocks": [
     {
       "type": "text",
-      "text": "Part of the common device model: every hub integration maps its devices to it."
+      "text": "A device lists its properties in `props`. Each entry is a pair: the [type](#property-types), then the [access](#access). A property is addressed by its position in the list, starting at `0`."
     },
     {
-      "type": "text",
-      "text": "A property is a value the device holds or, with notify-only access, something that happens on the device."
+      "type": "code",
+      "title": "A lamp with a switch and a brightness",
+      "language": "json",
+      "text": "\"props\": [[1, 7], [10, 7]]"
     },
+    { "type": "heading", "level": 2, "text": "Read a value" },
     {
       "type": "text",
-      "text": "Each entry in `props` is a pair of a [property type](#property-type) number and an [access](#access) mask, e.g. `\"props\": [[1, 7], [20, 5]]`. A property is identified by its index in `props`. Its value is a signed 16-bit integer."
+      "text": "Values are whole numbers from `-32768` to `32767`. To get the real value, multiply by the scale of the type:"
+    },
+    {
+      "type": "table",
+      "columns": [
+        { "key": "type", "title": "Type", "code": true },
+        { "key": "value", "title": "Value sent", "code": true },
+        { "key": "scale", "title": "Scale" },
+        { "key": "real", "title": "Real value" }
+      ],
+      "rows": [
+        { "type": "temperature", "value": 2345, "scale": 0.01, "real": "23.45 °C" },
+        { "type": "brightness", "value": 80, "scale": 1, "real": "80 %" },
+        { "type": "illuminance", "value": 50, "scale": 10, "real": "500 lx" }
+      ]
     },
     { "type": "heading", "level": 2, "text": "Access" },
     {
-      "type": "table",
-      "id": "access-bits",
-      "columns": [{ "key": "bit", "title": "Bit", "code": true }, { "key": "access", "title": "Access" }],
-      "rows": [
-        { "bit": 1, "access": "read" },
-        { "bit": 2, "access": "write" },
-        { "bit": 4, "access": "notify: the device pushes it" }
-      ]
+      "type": "text",
+      "text": "Access says what you may do with a property. It is the sum of these numbers:"
     },
-    { "type": "text", "text": "Bits are added:" },
+    {
+      "type": "image",
+      "src": "images/access.svg",
+      "alt": "Read is 1, write is 2 and notify is 4. A property with all three has access 7."
+    },
     {
       "type": "table",
       "id": "access-masks",
@@ -38,17 +54,14 @@
       ]
     },
     {
-      "type": "text",
-      "text": "`2` and `6` are invalid: a write needs read; use an [action](reference/actions) instead. A device declares at most the access its type allows, e.g. a read-only `switch` is `5`."
+      "type": "note",
+      "style": "note",
+      "text": "`2` and `6` are not valid, because anything you can write you can also read. For something with no value to read, use an [action](device-model/actions)."
     },
-    { "type": "heading", "level": 2, "text": "Property type" },
+    { "type": "heading", "level": 2, "text": "Property types" },
     {
       "type": "text",
-      "text": "Real value = `value` × scale. Min and max limit the raw `value`. Access is the most the type allows."
-    },
-    {
-      "type": "text",
-      "text": "Each category owns a block of ten numbers (general `0`–`9`, light `10`–`19`, …); a new type takes the next free number in its block."
+      "text": "Min and max limit the value as it is sent, before the scale. Access is the most a type allows: a device may offer less, such as a switch you can only watch, with access `5`."
     },
     {
       "type": "table",
@@ -99,20 +112,31 @@
       ]
     },
     {
-      "type": "text",
-      "text": "A measured value and its target are separate types, e.g. `temperature` and `setpoint`."
+      "type": "note",
+      "style": "tip",
+      "text": "A measured value and its target are separate types, such as `temperature` and `setpoint`."
     },
-    { "type": "text", "text": "Values with a meaning:" },
+    { "type": "heading", "level": 2, "text": "What the values mean" },
     {
-      "type": "list",
-      "items": [
-        "`switch`, `motion`: `1` is on / motion detected.",
-        "`contact`: `1` is open, `0` closed.",
-        "`occupancy`: `1` while someone is present, even if still.",
-        "`smoke`, `gas`, `water_leak`: `1` is detected.",
-        "`button`: `1` single press, `2` double press, `3` long press.",
-        "`speed`: the sign is the direction; negative is reverse."
+      "type": "table",
+      "id": "value-meanings",
+      "columns": [{ "key": "type", "title": "Type", "code": true }, { "key": "meaning", "title": "Meaning" }],
+      "rows": [
+        { "type": "switch", "meaning": "`1` on, `0` off" },
+        { "type": "button", "meaning": "`1` single press, `2` double press, `3` long press" },
+        { "type": "motion", "meaning": "`1` motion detected" },
+        { "type": "contact", "meaning": "`1` open, `0` closed" },
+        { "type": "occupancy", "meaning": "`1` while someone is present, even if still" },
+        { "type": "smoke", "meaning": "`1` detected" },
+        { "type": "gas", "meaning": "`1` detected" },
+        { "type": "water_leak", "meaning": "`1` detected" },
+        { "type": "speed", "meaning": "The sign is the direction; negative is reverse" }
       ]
+    },
+    { "type": "heading", "level": 2, "text": "Add a type" },
+    {
+      "type": "text",
+      "text": "Each category owns a block of ten numbers: general has `0` to `9`, light has `10` to `19`, and so on. A new type takes the next free number in its block."
     }
   ]
 }

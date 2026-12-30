@@ -182,9 +182,9 @@
       "items": [
         {
           "icon": "code",
-          "title": "Cloud API",
+          "title": "HTTP API",
           "text": "Every address, field and error.",
-          "page": "reference/cloud-api"
+          "page": "cloud/http-api"
         },
         {
           "icon": "hub",

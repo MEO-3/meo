@@ -1,0 +1,101 @@
+{
+  "title": "Topics and access",
+  "description": "Who talks where, and what each client may use.",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "MEO uses two brokers. Which one a client connects to depends on where its hub is."
+    },
+    {
+      "type": "table",
+      "columns": [
+        { "key": "broker", "title": "Broker" },
+        { "key": "used", "title": "Used by" },
+        { "key": "port", "title": "Port", "code": true },
+        { "key": "signin", "title": "Signs in with" }
+      ],
+      "rows": [
+        { "broker": "On a hub near your devices", "used": "MEO devices on the same network", "port": 1883, "signin": "Nothing yet" },
+        { "broker": "In MEO Cloud", "used": "Virtual hubs and radio proxies", "port": 8883, "signin": "A certificate, over TLS" }
+      ]
+    },
+    {
+      "type": "note",
+      "style": "warning",
+      "text": "Anyone on the network of a hub can use its broker. Keep the hub on a network you trust, and don't open port `1883` to the internet."
+    },
+    { "type": "heading", "level": 2, "text": "Topics" },
+    {
+      "type": "image",
+      "src": "images/topics.svg",
+      "alt": "Topics start with meo/v1, then device and its ID, or node and its ID followed by proxy and its ID."
+    },
+    {
+      "type": "table",
+      "id": "topics",
+      "columns": [
+        { "key": "topic", "title": "Topic", "code": true },
+        { "key": "from", "title": "From" },
+        { "key": "to", "title": "To" },
+        { "key": "retained", "title": "Retained" }
+      ],
+      "rows": [
+        { "topic": "meo/v1/device/{devId}/req", "from": "Hub", "to": "Device", "retained": false },
+        { "topic": "meo/v1/device/{devId}/res", "from": "Device", "to": "Hub", "retained": false },
+        { "topic": "meo/v1/device/{devId}/notify", "from": "Device", "to": "Hub", "retained": false },
+        { "topic": "meo/v1/node/{nodeId}/proxy/{proxyId}/state", "from": "Radio proxy", "to": "Hub", "retained": true },
+        { "topic": "meo/v1/node/{nodeId}/proxy/{proxyId}/zigbee/req", "from": "Hub", "to": "Radio proxy", "retained": false },
+        { "topic": "meo/v1/node/{nodeId}/proxy/{proxyId}/zigbee/res", "from": "Radio proxy", "to": "Hub", "retained": false },
+        { "topic": "meo/v1/node/{nodeId}/proxy/{proxyId}/zigbee/notify", "from": "Radio proxy", "to": "Hub", "retained": false }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Messages are JSON. Their contents are in [Device messages](mqtt/device-messages) and [Radio proxy messages](mqtt/radio-proxy-messages)."
+    },
+    { "type": "heading", "level": 2, "text": "IDs" },
+    {
+      "type": "table",
+      "id": "ids",
+      "columns": [{ "key": "id", "title": "ID", "code": true }, { "key": "meaning", "title": "Meaning" }],
+      "rows": [
+        { "id": "{devId}", "meaning": "The ID the hub gave the device when it was added: a UUID in lowercase with hyphens" },
+        { "id": "{nodeId}", "meaning": "The ID of the hub: a UUID in lowercase with hyphens. It stays the same when the hub moves to another computer" },
+        { "id": "{proxyId}", "meaning": "A number from `1` to `65535` without leading zeros, unique within the hub. The hub gives it at setup; `0` means none is set" }
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Access in MEO Cloud" },
+    {
+      "type": "text",
+      "text": "The name in the certificate decides everything. It must also be the MQTT client ID, and it limits which topics the client may send to and listen to."
+    },
+    {
+      "type": "table",
+      "columns": [
+        { "key": "client", "title": "Client" },
+        { "key": "name", "title": "Name", "code": true },
+        { "key": "topics", "title": "Topics it may use", "code": true }
+      ],
+      "rows": [
+        { "client": "Hub", "name": "{nodeId}", "topics": "meo/v1/node/{nodeId}/#" },
+        { "client": "Radio proxy", "name": "{nodeId}:{proxyId}", "topics": "meo/v1/node/{nodeId}/proxy/{proxyId}/#" }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "So a hub can reach all of its radio proxies, and a radio proxy only sees its own topics. Neither can see another hub."
+    },
+    { "type": "heading", "level": 2, "text": "Next steps" },
+    {
+      "type": "cards",
+      "items": [
+        {
+          "icon": "hub",
+          "title": "Connect to the broker",
+          "text": "Send your first message with your certificate.",
+          "page": "guides/connect-to-broker"
+        }
+      ]
+    }
+  ]
+}

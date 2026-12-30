@@ -1,0 +1,66 @@
+{
+  "title": "Device info",
+  "description": "What a device is and how it connects.",
+  "blocks": [
+    {
+      "type": "code",
+      "title": "Example",
+      "language": "json",
+      "text": "{\n  \"devId\": \"0b8f6a52-3c1d-4e7a-9f20-5d6c7b8a9e01\",\n  \"name\": \"Desk lamp\",\n  \"source\": \"native\",\n  \"transportType\": 1,\n  \"model\": \"Lamp One\",\n  \"fwVersion\": \"1.0.0\",\n  \"props\": [[1, 7], [10, 7]],\n  \"acts\": [0]\n}"
+    },
+    { "type": "heading", "level": 2, "text": "Fields" },
+    {
+      "type": "table",
+      "id": "fields",
+      "columns": [
+        { "key": "field", "title": "Field", "code": true },
+        { "key": "required", "title": "Required" },
+        { "key": "meaning", "title": "Meaning" }
+      ],
+      "rows": [
+        { "field": "devId", "required": true, "meaning": "Its ID, given by the hub when the device is added; never changed or reused" },
+        { "field": "name", "required": false, "meaning": "Name given by the user; may change" },
+        { "field": "desc", "required": false, "meaning": "Note about the device" },
+        { "field": "macAddr", "required": false, "meaning": "MAC address reported by the device" },
+        { "field": "source", "required": true, "meaning": "What the hub talks to; see [Source](#source)" },
+        { "field": "transportType", "required": true, "meaning": "How it connects; see [Transport type](#transport-type)" },
+        { "field": "model", "required": true, "meaning": "Product model, set by the firmware" },
+        { "field": "fwVersion", "required": true, "meaning": "Firmware version reported by the device; `0.0.0` if unset" },
+        { "field": "props", "required": true, "meaning": "Its properties, in order; see [Properties](device-model/properties)" },
+        { "field": "acts", "required": true, "meaning": "Its actions, in order; see [Actions](device-model/actions)" }
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Source" },
+    { "type": "text", "text": "What the hub talks to in order to reach the device." },
+    {
+      "type": "table",
+      "id": "sources",
+      "columns": [{ "key": "value", "title": "Value", "code": true }, { "key": "source", "title": "Source" }],
+      "rows": [
+        { "value": "native", "source": "A MEO device, directly" },
+        { "value": "esphome", "source": "An ESPHome device, through its native API" },
+        { "value": "ha", "source": "A Home Assistant entity, through the Home Assistant add-on" }
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Transport type" },
+    { "type": "text", "text": "The physical link of the device." },
+    {
+      "type": "table",
+      "id": "transport-types",
+      "columns": [
+        { "key": "value", "title": "Value", "code": true },
+        { "key": "transport", "title": "Transport" }
+      ],
+      "rows": [
+        { "value": 0, "transport": "Generic (unknown)" },
+        { "value": 1, "transport": "Wi-Fi LAN" },
+        { "value": 2, "transport": "BLE" },
+        { "value": 3, "transport": "Zigbee" },
+        { "value": 4, "transport": "LoRa" },
+        { "value": 5, "transport": "Matter" },
+        { "value": 20, "transport": "RS485" },
+        { "value": 21, "transport": "RS232" }
+      ]
+    }
+  ]
+}

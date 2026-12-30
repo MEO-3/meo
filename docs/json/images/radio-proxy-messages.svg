@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 306" width="480" height="306" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>A hub lets a Zigbee device join through a radio proxy and gets its reports</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="#a3a3a3"/></marker>
+  </defs>
+  <rect x="1" y="1" width="130" height="44" rx="10" fill="#eef5ff" stroke="#1d6fd8"/>
+  <text x="66" y="28" font-size="15" font-weight="600" fill="#171717" text-anchor="middle">Hub</text>
+  <rect x="175" y="1" width="130" height="44" rx="10" fill="#fafafa" stroke="#dcdcdc"/>
+  <text x="240" y="28" font-size="15" font-weight="600" fill="#171717" text-anchor="middle">Radio proxy</text>
+  <rect x="349" y="1" width="130" height="44" rx="10" fill="#fafafa" stroke="#dcdcdc"/>
+  <text x="414" y="28" font-size="15" font-weight="600" fill="#171717" text-anchor="middle">Device</text>
+  <path d="M66 45V304M240 45V304M414 45V304" stroke="#dcdcdc" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M72 82H234" stroke="#a3a3a3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="153.0" y="73" font-size="13" font-weight="400" fill="#171717" text-anchor="middle">req: let devices join</text>
+  <path d="M234 118H72" stroke="#a3a3a3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="153.0" y="109" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">res: ok</text>
+  <path d="M408 160H246" stroke="#a3a3a3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="327.0" y="151" font-size="13" font-weight="400" fill="#171717" text-anchor="middle">joins</text>
+  <path d="M234 196H72" stroke="#a3a3a3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="153.0" y="187" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">notify: joined</text>
+  <path d="M408 244H246" stroke="#a3a3a3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="327.0" y="235" font-size="13" font-weight="400" fill="#171717" text-anchor="middle">23.45 °C</text>
+  <path d="M234 280H72" stroke="#a3a3a3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="153.0" y="271" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">notify: message</text>
+</svg>

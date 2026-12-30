@@ -1,0 +1,74 @@
+{
+  "title": "Overview",
+  "description": "One way to describe every device, whatever its brand or radio.",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "A hub turns each device it finds into the same three things. Apps only need to know these, not the device behind them."
+    },
+    {
+      "type": "image",
+      "src": "images/a-device.svg",
+      "alt": "A desk lamp has device info, two properties called switch and brightness, and an action called identify."
+    },
+    {
+      "type": "table",
+      "columns": [
+        { "key": "part", "title": "Part" },
+        { "key": "question", "title": "Answers" },
+        { "key": "example", "title": "For a lamp" }
+      ],
+      "rows": [
+        { "part": "[Device info](device-model/device-info)", "question": "What is it, and how does it connect?", "example": "Model, version, Wi-Fi" },
+        { "part": "[Properties](device-model/properties)", "question": "What can I read, change or watch?", "example": "Switch, brightness" },
+        { "part": "[Actions](device-model/actions)", "question": "What can I ask it to do?", "example": "Identify" }
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Types are numbers" },
+    {
+      "type": "text",
+      "text": "Each kind of property and action has a number that never changes meaning. A lamp doesn't say \"brightness\": it says `10`, and everyone looks up the same table."
+    },
+    { "type": "heading", "level": 2, "text": "Position is the address" },
+    {
+      "type": "text",
+      "text": "A device lists its properties and actions in order. To use one, you give its position in the list, counting from `0`."
+    },
+    {
+      "type": "image",
+      "src": "images/positions.svg",
+      "alt": "In the list of the lamp, position 0 is the switch and position 1 is the brightness."
+    },
+    {
+      "type": "text",
+      "text": "So setting the brightness of this lamp means writing to property `1`. A device can have the same type twice, such as two switches on a double socket, and the position tells them apart."
+    },
+    { "type": "heading", "level": 2, "text": "Property or action?" },
+    {
+      "type": "list",
+      "items": [
+        "If it leaves a value you can read back, it is a property. Turning on a lamp is writing `1` to its switch.",
+        "If something just happens, it is an action, such as a blink or a restart.",
+        "If the device tells you that something happened, such as a button press, it is a property you can only watch."
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Next steps" },
+    {
+      "type": "cards",
+      "items": [
+        {
+          "icon": "code",
+          "title": "Properties",
+          "text": "All types, their ranges and units.",
+          "page": "device-model/properties"
+        },
+        {
+          "icon": "hub",
+          "title": "Device messages",
+          "text": "Read and change them over MQTT.",
+          "page": "mqtt/device-messages"
+        }
+      ]
+    }
+  ]
+}

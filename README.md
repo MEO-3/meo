@@ -37,12 +37,12 @@ folder in Studio's `.env`.
 | `list`      | `items`                                                                                   |
 | `note`      | `style` (`tip`, `note` or `warning`), `text`                                              |
 | `steps`     | `items`, each with a `title` and `blocks`                                                 |
-| `code`      | `language` (`bash`, `javascript`, `json` or `python`), `text`, optional `title`           |
+| `code`      | `language` (`bash`, `javascript`, `json`, `python` or `text`), `text`, optional `title`           |
 | `code-tabs` | `tabs`, each with a `title`, `language` and `text`                                        |
 | `image`     | `src` (an SVG or PNG in `images/`, about 480 wide), `alt`                                 |
 | `cards`     | `items`, each with an `icon` (`app`, `board`, `code` or `hub`), `title`, `text`, `page`   |
 | `table`     | `columns` (`key`, `title`, `code` for code style), `rows`, optional `id`                  |
 
-Text can hold Markdown code and links. Link to a page by its path, `[Actions](reference/actions)`,
+Text can hold Markdown code and links. Link to a page by its path, `[Actions](device-model/actions)`,
 or to a heading on the same page, `[Access](#access)`. Apps can read table rows as data, so keep
 numbers as numbers.

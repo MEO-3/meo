@@ -16,9 +16,9 @@
       "type": "cards",
       "items": [
         {
-          "icon": "board",
+          "icon": "code",
           "title": "Set up Studio",
-          "text": "Sign in and connect your first board.",
+          "text": "Sign in and find your way around.",
           "page": "getting-started/set-up-studio"
         },
         {
@@ -85,9 +85,9 @@
     {
       "type": "list",
       "items": [
-        "[Device info](reference/device-info) says what it is and how it connects.",
-        "[Properties](reference/properties) are values you can read, change or watch.",
-        "[Actions](reference/actions) are things you ask it to do."
+        "[Device info](device-model/device-info) says what it is and how it connects.",
+        "[Properties](device-model/properties) are values you can read, change or watch.",
+        "[Actions](device-model/actions) are things you ask it to do."
       ]
     },
     {

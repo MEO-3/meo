@@ -1,0 +1,171 @@
+{
+  "title": "Radio proxy messages",
+  "description": "How a hub uses the radio of a proxy to reach Zigbee devices.",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "A radio proxy lends its radio to a hub that has none, such as a virtual hub. It passes on raw messages, and the hub makes sense of them. A proxy belongs to one hub."
+    },
+    {
+      "type": "image",
+      "src": "images/radio-proxy-messages.svg",
+      "alt": "The hub asks the proxy to open joining. A Zigbee device joins and the proxy tells the hub. Later the device reports a temperature, which the proxy passes on."
+    },
+    {
+      "type": "text",
+      "text": "All topics start with `meo/v1/node/{nodeId}/proxy/{proxyId}`. See [Topics and access](mqtt/topics-and-access)."
+    },
+    { "type": "heading", "level": 2, "text": "State" },
+    {
+      "type": "text",
+      "text": "Topic: `…/state`, from proxy to hub, retained. The proxy sends it each time it connects."
+    },
+    {
+      "type": "code",
+      "title": "Connected",
+      "language": "json",
+      "text": "{\"online\": true, \"model\": \"NanoC6\", \"fwVersion\": \"1.0.0\", \"radios\": [\"zigbee\"]}"
+    },
+    {
+      "type": "code",
+      "title": "Connection lost",
+      "language": "json",
+      "text": "{\"online\": false}"
+    },
+    {
+      "type": "text",
+      "text": "The second one is the MQTT will of the proxy: the broker sends it when the proxy drops off."
+    },
+    { "type": "heading", "level": 2, "text": "Zigbee requests" },
+    { "type": "text", "text": "Topic: `…/zigbee/req`, from hub to proxy." },
+    {
+      "type": "code",
+      "title": "Let devices join for 3 minutes",
+      "language": "json",
+      "text": "{\"seq\": 1, \"op\": 1, \"duration\": 180}"
+    },
+    {
+      "type": "code",
+      "title": "Remove a device",
+      "language": "json",
+      "text": "{\"seq\": 2, \"op\": 2, \"addr\": \"00158d0001a2b3c4\"}"
+    },
+    {
+      "type": "code",
+      "title": "Turn a device on",
+      "language": "json",
+      "text": "{\"seq\": 3, \"op\": 3, \"addr\": \"00158d0001a2b3c4\", \"endpoint\": 1, \"cluster\": 6, \"data\": \"010101\"}"
+    },
+    {
+      "type": "table",
+      "id": "zigbee-operations",
+      "columns": [
+        { "key": "op", "title": "op", "code": true },
+        { "key": "does", "title": "Does" },
+        { "key": "fields", "title": "Fields" }
+      ],
+      "rows": [
+        { "op": 1, "does": "Lets devices join", "fields": "`duration` in seconds, at most `254`; `0` stops it" },
+        { "op": 2, "does": "Removes a device from the network", "fields": "`addr`" },
+        { "op": 3, "does": "Sends a frame to a device", "fields": "`addr`, `endpoint`, `cluster`, `data`" }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "zigbee-fields",
+      "columns": [{ "key": "field", "title": "Field", "code": true }, { "key": "meaning", "title": "Meaning" }],
+      "rows": [
+        { "field": "seq", "meaning": "A number from `0` up, chosen by the hub. Without a valid one, the request is dropped" },
+        { "field": "addr", "meaning": "The IEEE address of the device: 16 lowercase hex digits" },
+        { "field": "endpoint", "meaning": "Endpoint on the device; `0` is the Zigbee device object (ZDO)" },
+        { "field": "cluster", "meaning": "Cluster ID" },
+        { "field": "data", "meaning": "The raw ZCL or ZDO frame, in lowercase hex" }
+      ]
+    },
+    {
+      "type": "note",
+      "style": "note",
+      "text": "The proxy starts with joining closed, also after a restart."
+    },
+    { "type": "heading", "level": 2, "text": "Zigbee replies" },
+    {
+      "type": "text",
+      "text": "Topic: `…/zigbee/res`, from proxy to hub. A reply repeats the `seq` of its request."
+    },
+    {
+      "type": "code",
+      "title": "It worked",
+      "language": "json",
+      "text": "{\"seq\": 3, \"ok\": true}"
+    },
+    {
+      "type": "code",
+      "title": "It failed",
+      "language": "json",
+      "text": "{\"seq\": 3, \"ok\": false, \"error\": 3}"
+    },
+    {
+      "type": "text",
+      "text": "For a frame, `ok` means that the device received it. If the device answers, that comes later as a notification."
+    },
+    {
+      "type": "table",
+      "id": "zigbee-error-codes",
+      "columns": [{ "key": "error", "title": "error", "code": true }, { "key": "meaning", "title": "Meaning" }],
+      "rows": [
+        { "error": 1, "meaning": "Invalid request" },
+        { "error": 2, "meaning": "Unknown device" },
+        { "error": 3, "meaning": "The device did not confirm receipt" },
+        { "error": 4, "meaning": "The proxy is busy or its radio failed" }
+      ]
+    },
+    {
+      "type": "note",
+      "style": "tip",
+      "text": "Send one frame at a time to the same device, endpoint and cluster. Until it is done, the proxy answers others with error `4`."
+    },
+    { "type": "heading", "level": 2, "text": "Zigbee notifications" },
+    { "type": "text", "text": "Topic: `…/zigbee/notify`, from proxy to hub." },
+    {
+      "type": "code",
+      "title": "A device joined",
+      "language": "json",
+      "text": "{\"event\": \"joined\", \"addr\": \"00158d0001a2b3c4\"}"
+    },
+    {
+      "type": "code",
+      "title": "A device left",
+      "language": "json",
+      "text": "{\"event\": \"left\", \"addr\": \"00158d0001a2b3c4\"}"
+    },
+    {
+      "type": "code",
+      "title": "A device sent a frame",
+      "language": "json",
+      "text": "{\"event\": \"message\", \"addr\": \"00158d0001a2b3c4\", \"endpoint\": 1, \"cluster\": 1026, \"data\": \"180a0a0000292909\"}"
+    },
+    {
+      "type": "text",
+      "text": "The proxy answers ZDO requests of devices itself, and passes on only their ZDO responses. The hub answers ZCL commands."
+    },
+    { "type": "heading", "level": 3, "text": "Read a frame" },
+    { "type": "text", "text": "Cluster `1026` is temperature. This is its frame, part by part:" },
+    {
+      "type": "table",
+      "columns": [{ "key": "bytes", "title": "Bytes", "code": true }, { "key": "meaning", "title": "Meaning" }],
+      "rows": [
+        { "bytes": "18", "meaning": "Frame control: a general command from the device" },
+        { "bytes": "0a", "meaning": "Sequence number" },
+        { "bytes": "0a", "meaning": "Command: a report" },
+        { "bytes": "0000", "meaning": "Attribute: the measured value" },
+        { "bytes": "29", "meaning": "Type: a signed 16-bit number" },
+        { "bytes": "2909", "meaning": "Value, low byte first: `0x0929` is `2345`, so 23.45 °C" }
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Lost connection" },
+    {
+      "type": "text",
+      "text": "While the hub can't be reached, the proxy keeps the Zigbee network running, but it doesn't save messages for later. After it reconnects, the hub reads the values it needs again."
+    }
+  ]
+}

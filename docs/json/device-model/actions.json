@@ -1,0 +1,40 @@
+{
+  "title": "Actions",
+  "description": "Things you can ask a device to do.",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "A device lists the [types](#action-types) of its actions in `acts`. An action is addressed by its position in the list, starting at `0`."
+    },
+    {
+      "type": "code",
+      "title": "A lamp that can identify itself",
+      "language": "json",
+      "text": "\"acts\": [0]"
+    },
+    {
+      "type": "text",
+      "text": "An action can take one argument, a whole number from `-32768` to `32767`. It leaves no value to read. If yours does, make it a [property](device-model/properties)."
+    },
+    { "type": "heading", "level": 2, "text": "Action types" },
+    {
+      "type": "table",
+      "id": "action-types",
+      "columns": [
+        { "key": "value", "title": "Value", "code": true },
+        { "key": "type", "title": "Type", "code": true },
+        { "key": "argument", "title": "Argument", "code": true },
+        { "key": "does", "title": "Does" }
+      ],
+      "rows": [
+        { "value": 0, "type": "identify", "argument": null, "does": "Makes the device noticeable once, e.g. a blink or beep" },
+        { "value": 1, "type": "reboot", "argument": null, "does": "Replies, then restarts the device" }
+      ]
+    },
+    {
+      "type": "note",
+      "style": "tip",
+      "text": "Use `identify` to find out which of your devices is which."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "title": "Device messages",
+  "description": "How a hub reads, changes and watches a MEO device.",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "The hub sends a request and the device answers it. The device also sends notifications on its own when something changes."
+    },
+    {
+      "type": "image",
+      "src": "images/device-messages.svg",
+      "alt": "The hub sends a request to the device, which sends a reply. Later the device sends a notification on its own."
+    },
+    {
+      "type": "text",
+      "text": "The examples are for a lamp whose property `0` is a switch and property `1` a brightness. See [Position is the address](device-model/overview)."
+    },
+    { "type": "heading", "level": 2, "text": "Requests" },
+    { "type": "text", "text": "Topic: `meo/v1/device/{devId}/req`, from hub to device." },
+    {
+      "type": "code",
+      "title": "Read the brightness",
+      "language": "json",
+      "text": "{\"seq\": 3, \"op\": 1, \"prop\": 1}"
+    },
+    {
+      "type": "code",
+      "title": "Turn the lamp on",
+      "language": "json",
+      "text": "{\"seq\": 4, \"op\": 2, \"prop\": 0, \"value\": 1}"
+    },
+    {
+      "type": "code",
+      "title": "Make it identify itself",
+      "language": "json",
+      "text": "{\"seq\": 5, \"op\": 3, \"act\": 0}"
+    },
+    {
+      "type": "table",
+      "id": "request-fields",
+      "columns": [
+        { "key": "field", "title": "Field", "code": true },
+        { "key": "required", "title": "Required" },
+        { "key": "meaning", "title": "Meaning" }
+      ],
+      "rows": [
+        { "field": "seq", "required": true, "meaning": "A number from `0` up, chosen by the hub. The reply repeats it" },
+        { "field": "op", "required": true, "meaning": "What to do; see [Operations](#operations)" },
+        { "field": "prop", "required": "to read or write", "meaning": "Position of the property in `props`" },
+        { "field": "act", "required": "to invoke", "meaning": "Position of the action in `acts`" },
+        { "field": "value", "required": "to write", "meaning": "The value, a whole number from `-32768` to `32767`. For an action, its argument: optional, and `0` when left out" }
+      ]
+    },
+    { "type": "heading", "level": 3, "text": "Operations" },
+    {
+      "type": "table",
+      "id": "operations",
+      "columns": [
+        { "key": "value", "title": "Value", "code": true },
+        { "key": "op", "title": "Op", "code": true },
+        { "key": "target", "title": "Target", "code": true }
+      ],
+      "rows": [
+        { "value": 1, "op": "read", "target": "prop" },
+        { "value": 2, "op": "write", "target": "prop" },
+        { "value": 3, "op": "invoke", "target": "act" }
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Replies" },
+    { "type": "text", "text": "Topic: `meo/v1/device/{devId}/res`, from device to hub." },
+    {
+      "type": "code",
+      "title": "To a read or write",
+      "language": "json",
+      "text": "{\"seq\": 4, \"ok\": true, \"value\": 1}"
+    },
+    {
+      "type": "code",
+      "title": "To an action",
+      "language": "json",
+      "text": "{\"seq\": 5, \"ok\": true}"
+    },
+    {
+      "type": "code",
+      "title": "When it failed",
+      "language": "json",
+      "text": "{\"seq\": 4, \"ok\": false, \"error\": 2}"
+    },
+    {
+      "type": "text",
+      "text": "`value` is what the property holds now, so after a write you see the result."
+    },
+    {
+      "type": "note",
+      "style": "note",
+      "text": "A request without a valid `seq` gets no reply. The hub waits 5 seconds for one. If none comes, the action or write may still have happened."
+    },
+    { "type": "heading", "level": 3, "text": "Error codes" },
+    {
+      "type": "table",
+      "id": "error-codes",
+      "columns": [
+        { "key": "value", "title": "Value", "code": true },
+        { "key": "error", "title": "Error", "code": true },
+        { "key": "meaning", "title": "Meaning" }
+      ],
+      "rows": [
+        { "value": 1, "error": "bad_request", "meaning": "Missing or invalid `op`, `prop`, `act` or `value`" },
+        { "value": 2, "error": "unknown_index", "meaning": "`prop` or `act` is not an index in `props` or `acts`" },
+        { "value": 3, "error": "handle_failed", "meaning": "The device's handler failed" },
+        { "value": 4, "error": "op_not_supported", "meaning": "The property's access doesn't allow this operation" }
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Notifications" },
+    { "type": "text", "text": "Topic: `meo/v1/device/{devId}/notify`, from device to hub." },
+    {
+      "type": "code",
+      "title": "The brightness is now 80",
+      "language": "json",
+      "text": "{\"prop\": 1, \"value\": 80}"
+    },
+    {
+      "type": "text",
+      "text": "A device sends these for properties with notify [access](device-model/properties). If the property can also be read, it is the new value. If not, it is something that happened, such as a button press."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 206" width="480" height="206" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>A hub and a device exchange a request, a reply and a notification</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="#a3a3a3"/></marker>
+  </defs>
+  <rect x="1" y="1" width="130" height="44" rx="10" fill="#eef5ff" stroke="#1d6fd8"/>
+  <text x="66" y="28" font-size="15" font-weight="600" fill="#171717" text-anchor="middle">Hub</text>
+  <rect x="349" y="1" width="130" height="44" rx="10" fill="#fafafa" stroke="#dcdcdc"/>
+  <text x="414" y="28" font-size="15" font-weight="600" fill="#171717" text-anchor="middle">Device</text>
+  <path d="M66 45V204M414 45V204" stroke="#dcdcdc" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M72 82H408" stroke="#a3a3a3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="240.0" y="73" font-size="14" font-weight="400" fill="#171717" text-anchor="middle">req: turn the switch on</text>
+  <path d="M408 122H72" stroke="#a3a3a3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="240.0" y="113" font-size="14" font-weight="400" fill="#666666" text-anchor="middle">res: ok, the switch is 1</text>
+  <path d="M408 180H72" stroke="#a3a3a3" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="240.0" y="171" font-size="14" font-weight="400" fill="#171717" text-anchor="middle">notify: the brightness is now 80</text>
+</svg>

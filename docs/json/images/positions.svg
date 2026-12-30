@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 92" width="462" height="92" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>Position 0 is the switch and position 1 is the brightness</title>
+  <text x="1" y="20" font-size="14" font-weight="400" fill="#666666" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">props</text>
+  <rect x="80" y="1" width="180" height="58" rx="10" fill="#fafafa" stroke="#dcdcdc"/>
+  <text x="170" y="27" font-size="15" font-weight="600" fill="#171717" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">[1, 7]</text>
+  <text x="170" y="47" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">switch</text>
+  <text x="170" y="82" font-size="13" font-weight="600" fill="#1d6fd8" text-anchor="middle">position 0</text>
+  <rect x="280" y="1" width="180" height="58" rx="10" fill="#eef5ff" stroke="#1d6fd8"/>
+  <text x="370" y="27" font-size="15" font-weight="600" fill="#171717" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">[10, 7]</text>
+  <text x="370" y="47" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">brightness</text>
+  <text x="370" y="82" font-size="13" font-weight="600" fill="#1d6fd8" text-anchor="middle">position 1</text>
+</svg>

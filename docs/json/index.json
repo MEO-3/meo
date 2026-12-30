@@ -6,15 +6,18 @@
     },
     { "title": "Guides", "pages": ["guides/connect-to-broker", "guides/sign-in-from-your-app"] },
     {
-      "title": "Reference",
+      "title": "Device model",
       "pages": [
-        "reference/cloud-api",
-        "reference/device-info",
-        "reference/properties",
-        "reference/actions",
-        "reference/device-mqtt",
-        "reference/radio-proxy"
+        "device-model/overview",
+        "device-model/device-info",
+        "device-model/properties",
+        "device-model/actions"
       ]
-    }
+    },
+    {
+      "title": "MQTT",
+      "pages": ["mqtt/topics-and-access", "mqtt/device-messages", "mqtt/radio-proxy-messages"]
+    },
+    { "title": "Cloud", "pages": ["cloud/http-api"] }
   ]
 }
