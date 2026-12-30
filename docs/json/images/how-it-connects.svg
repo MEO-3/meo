@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 397" width="480" height="397" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>Devices reach a hub over Wi-Fi, or a virtual hub through a radio proxy and MEO Cloud</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="#a3a3a3"/></marker>
+  </defs>
+  <text x="106.0" y="16" font-size="14" font-weight="600" fill="#1d6fd8" text-anchor="middle">A hub near your devices</text>
+  <rect x="1" y="32" width="210" height="58" rx="10" fill="#fafafa" stroke="#dcdcdc"/>
+  <text x="106.0" y="58.0" font-size="15" font-weight="600" fill="#171717" text-anchor="middle">Devices</text>
+  <text x="106.0" y="77.0" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">lamp, button, sensor</text>
+  <path d="M106.0 94V130" stroke="#a3a3a3" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="118.0" y="117.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Wi-Fi</text>
+  <rect x="1" y="134" width="210" height="58" rx="10" fill="#eef5ff" stroke="#1d6fd8"/>
+  <text x="106.0" y="160.0" font-size="15" font-weight="600" fill="#171717" text-anchor="middle">Hub</text>
+  <text x="106.0" y="179.0" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">Raspberry Pi or NanoPi</text>
+  <text x="106.0" y="218" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">Works without the internet</text>
+  <text x="374.0" y="16" font-size="14" font-weight="600" fill="#1d6fd8" text-anchor="middle">A virtual hub</text>
+  <rect x="269" y="32" width="210" height="58" rx="10" fill="#fafafa" stroke="#dcdcdc"/>
+  <text x="374.0" y="58.0" font-size="15" font-weight="600" fill="#171717" text-anchor="middle">Devices</text>
+  <text x="374.0" y="77.0" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">Zigbee</text>
+  <path d="M374.0 94V130" stroke="#a3a3a3" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="386.0" y="117.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Zigbee</text>
+  <rect x="269" y="134" width="210" height="58" rx="10" fill="#fafafa" stroke="#dcdcdc"/>
+  <text x="374.0" y="160.0" font-size="15" font-weight="600" fill="#171717" text-anchor="middle">Radio proxy</text>
+  <text x="374.0" y="179.0" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">a small board</text>
+  <path d="M374.0 196V232" stroke="#a3a3a3" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="386.0" y="219.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Internet</text>
+  <rect x="269" y="236" width="210" height="58" rx="10" fill="#fafafa" stroke="#dcdcdc"/>
+  <text x="374.0" y="262.0" font-size="15" font-weight="600" fill="#171717" text-anchor="middle">MEO Cloud</text>
+  <text x="374.0" y="281.0" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">passes messages on</text>
+  <path d="M374.0 298V334" stroke="#a3a3a3" stroke-width="1.5" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="386.0" y="321.0" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Internet</text>
+  <rect x="269" y="338" width="210" height="58" rx="10" fill="#eef5ff" stroke="#1d6fd8"/>
+  <text x="374.0" y="364.0" font-size="15" font-weight="600" fill="#171717" text-anchor="middle">Virtual hub</text>
+  <text x="374.0" y="383.0" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">a program on a server</text>
+</svg>

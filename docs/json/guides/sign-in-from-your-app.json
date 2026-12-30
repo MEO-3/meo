@@ -1,37 +1,198 @@
 {
   "title": "Sign in from your app",
+  "description": "Let people use their MEO account in the app you build.",
   "blocks": [
     {
       "type": "text",
-      "text": "Your app signs a user in once, keeps the token it gets, and sends that token with every request. Every address and field is listed in [Cloud API](reference/cloud-api)."
+      "text": "Your app sends the email and password once and gets a token back. It then sends the token with every request, so it never needs the password again."
     },
-    { "type": "heading", "level": 2, "text": "1. Get a token" },
     {
-      "type": "code",
-      "language": "bash",
-      "text": "curl https://<cloud>/auth/login \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"email\": \"binh@example.com\", \"password\": \"<password>\"}'"
+      "type": "image",
+      "src": "images/sign-in.svg",
+      "alt": "Your app sends an email and password to MEO Cloud and gets an access token. It sends the token to get the user's name and email."
     },
-    { "type": "code", "language": "json", "text": "{ \"accessToken\": \"<token>\" }" },
-    { "type": "heading", "level": 2, "text": "2. Use it" },
-    {
-      "type": "code",
-      "language": "bash",
-      "text": "curl https://<cloud>/users/me -H 'Authorization: Bearer <token>'"
-    },
-    { "type": "heading", "level": 2, "text": "3. Keep it safe" },
+    { "type": "heading", "level": 2, "text": "Before you start" },
     {
       "type": "list",
       "items": [
-        "Store the token in the system's keychain, not in a plain file.",
-        "Never store the password.",
-        "A token lasts 30 days. When a request returns `401`, ask the user to sign in again.",
-        "When the user signs out, call `POST /auth/logout`, then delete the token."
+        "The address of your MEO Cloud. The examples use `https://cloud.example.com`.",
+        "An account. You can create one in Studio.",
+        "For the Python examples, the `requests` package: `pip install requests`."
       ]
     },
-    { "type": "heading", "level": 2, "text": "Web pages" },
+    { "type": "heading", "level": 2, "text": "Add sign-in" },
     {
-      "type": "text",
-      "text": "A page in a browser can't call the API from another site: the server doesn't allow it. Call it from a desktop or mobile app, or from your own server."
+      "type": "steps",
+      "items": [
+        {
+          "title": "Get a token",
+          "blocks": [
+            { "type": "text", "text": "Send what the user typed to `/auth/login`." },
+            {
+              "type": "code-tabs",
+              "tabs": [
+                {
+                  "title": "curl",
+                  "language": "bash",
+                  "text": "curl https://cloud.example.com/auth/login \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"email\": \"binh@example.com\", \"password\": \"password1\"}'"
+                },
+                {
+                  "title": "JavaScript",
+                  "language": "javascript",
+                  "text": "const cloud = 'https://cloud.example.com';\n\nconst login = await fetch(`${cloud}/auth/login`, {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ email: 'binh@example.com', password: 'password1' }),\n});\nconst { accessToken } = await login.json();"
+                },
+                {
+                  "title": "Python",
+                  "language": "python",
+                  "text": "import requests\n\ncloud = \"https://cloud.example.com\"\n\nlogin = requests.post(\n    f\"{cloud}/auth/login\",\n    json={\"email\": \"binh@example.com\", \"password\": \"password1\"},\n)\ntoken = login.json()[\"accessToken\"]"
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "title": "Reply",
+              "language": "json",
+              "text": "{\"accessToken\": \"<token>\"}"
+            }
+          ]
+        },
+        {
+          "title": "Get the user",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Send the token in the `Authorization` header. Every request that needs a signed-in user works this way."
+            },
+            {
+              "type": "code-tabs",
+              "tabs": [
+                {
+                  "title": "curl",
+                  "language": "bash",
+                  "text": "curl https://cloud.example.com/users/me \\\n  -H 'Authorization: Bearer <token>'"
+                },
+                {
+                  "title": "JavaScript",
+                  "language": "javascript",
+                  "text": "const headers = { Authorization: `Bearer ${accessToken}` };\n\nconst me = await fetch(`${cloud}/users/me`, { headers });\nconst user = await me.json();\nconsole.log(`Hello, ${user.name}`);"
+                },
+                {
+                  "title": "Python",
+                  "language": "python",
+                  "text": "headers = {\"Authorization\": f\"Bearer {token}\"}\n\nme = requests.get(f\"{cloud}/users/me\", headers=headers)\nuser = me.json()\nprint(f\"Hello, {user['name']}\")"
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "title": "Reply",
+              "language": "json",
+              "text": "{\"id\": \"<uuid>\", \"name\": \"Binh\", \"email\": \"binh@example.com\"}"
+            }
+          ]
+        },
+        {
+          "title": "Keep the token",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Save the token so the user stays signed in the next time they open your app. It lasts 30 days."
+            },
+            {
+              "type": "note",
+              "style": "warning",
+              "text": "Keep the token in the system's keychain, not in a plain file, and never save the password. Anyone who has the token can act as the user."
+            }
+          ]
+        },
+        {
+          "title": "Handle errors",
+          "blocks": [
+            { "type": "text", "text": "Check the status before you use a reply." },
+            {
+              "type": "table",
+              "columns": [
+                { "key": "when", "title": "When" },
+                { "key": "status", "title": "Status", "code": true },
+                { "key": "do", "title": "What to do" }
+              ],
+              "rows": [
+                {
+                  "when": "Signing in",
+                  "status": 401,
+                  "do": "Say that the email or password is wrong"
+                },
+                {
+                  "when": "Any other request",
+                  "status": 401,
+                  "do": "The token has ended: delete it and ask the user to sign in again"
+                },
+                {
+                  "when": "Any request",
+                  "status": 500,
+                  "do": "Say that MEO Cloud has a problem, and let the user try again"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Sign out",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "End the session on MEO Cloud, then delete the token from the computer."
+            },
+            {
+              "type": "code-tabs",
+              "tabs": [
+                {
+                  "title": "curl",
+                  "language": "bash",
+                  "text": "curl -X POST https://cloud.example.com/auth/logout \\\n  -H 'Authorization: Bearer <token>'"
+                },
+                {
+                  "title": "JavaScript",
+                  "language": "javascript",
+                  "text": "await fetch(`${cloud}/auth/logout`, { method: 'POST', headers });"
+                },
+                {
+                  "title": "Python",
+                  "language": "python",
+                  "text": "requests.post(f\"{cloud}/auth/logout\", headers=headers)"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "The reply is `204` with no body. The user's other devices stay signed in."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "style": "note",
+      "text": "A page in a browser can't call MEO Cloud from another site. Call it from a desktop or mobile app, or from your own server."
+    },
+    { "type": "heading", "level": 2, "text": "Next steps" },
+    {
+      "type": "cards",
+      "items": [
+        {
+          "icon": "code",
+          "title": "Cloud API",
+          "text": "Every address, field and error.",
+          "page": "reference/cloud-api"
+        },
+        {
+          "icon": "hub",
+          "title": "Connect to the broker",
+          "text": "Let your hub send and get messages.",
+          "page": "guides/connect-to-broker"
+        }
+      ]
     }
   ]
 }

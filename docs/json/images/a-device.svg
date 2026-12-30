@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 272" width="480" height="272" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>A desk lamp described by its device info, properties and actions</title>
+  <rect x="1" y="1" width="478" height="270" rx="12" fill="#fafafa" stroke="#dcdcdc"/>
+  <text x="20" y="34" font-size="17" font-weight="600" fill="#171717" text-anchor="start">Desk lamp</text>
+  <rect x="20" y="52" width="440" height="60" rx="8" fill="#ffffff" stroke="#dcdcdc"/>
+  <text x="36" y="78" font-size="14" font-weight="600" fill="#1d6fd8" text-anchor="start">Device info</text>
+  <text x="36" y="97" font-size="13" font-weight="400" fill="#666666" text-anchor="start">what it is</text>
+  <text x="280" y="78" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Model: Lamp One</text>
+  <text x="280" y="97" font-size="13" font-weight="400" fill="#171717" text-anchor="start">Connects by: Wi-Fi</text>
+  <rect x="20" y="122" width="440" height="60" rx="8" fill="#ffffff" stroke="#dcdcdc"/>
+  <text x="36" y="148" font-size="14" font-weight="600" fill="#1d6fd8" text-anchor="start">Properties</text>
+  <text x="36" y="167" font-size="13" font-weight="400" fill="#666666" text-anchor="start">what you can read or change</text>
+  <text x="280" y="148" font-size="13" font-weight="400" fill="#171717" text-anchor="start">switch: 1 (on)</text>
+  <text x="280" y="167" font-size="13" font-weight="400" fill="#171717" text-anchor="start">brightness: 80 %</text>
+  <rect x="20" y="192" width="440" height="60" rx="8" fill="#ffffff" stroke="#dcdcdc"/>
+  <text x="36" y="218" font-size="14" font-weight="600" fill="#1d6fd8" text-anchor="start">Actions</text>
+  <text x="36" y="237" font-size="13" font-weight="400" fill="#666666" text-anchor="start">what you can ask it to do</text>
+  <text x="280" y="227" font-size="13" font-weight="400" fill="#171717" text-anchor="start">identify: blinks once</text>
+</svg>
