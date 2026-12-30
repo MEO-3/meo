@@ -6,7 +6,7 @@
       "type": "code",
       "title": "Example",
       "language": "json",
-      "text": "{\n  \"devId\": \"0b8f6a52-3c1d-4e7a-9f20-5d6c7b8a9e01\",\n  \"name\": \"Desk lamp\",\n  \"source\": \"native\",\n  \"transportType\": 1,\n  \"model\": \"Lamp One\",\n  \"fwVersion\": \"1.0.0\",\n  \"props\": [[1, 7], [10, 7]],\n  \"acts\": [0]\n}"
+      "text": "{\n  \"elmId\": 1,\n  \"name\": \"Desk lamp\",\n  \"source\": \"native\",\n  \"transportType\": 1,\n  \"model\": \"Lamp One\",\n  \"fwVersion\": \"1.0.0\",\n  \"props\": [[1, 7], [10, 7]],\n  \"acts\": [0]\n}"
     },
     { "type": "heading", "level": 2, "text": "Fields" },
     {
@@ -18,13 +18,14 @@
         { "key": "meaning", "title": "Meaning" }
       ],
       "rows": [
-        { "field": "devId", "required": true, "meaning": "Its ID, given by the hub when the device is added; never changed or reused" },
+        { "field": "elmId", "required": true, "meaning": "Its ID, given by the hub when the device is added; never changed or reused" },
         { "field": "name", "required": false, "meaning": "Name given by the user; may change" },
         { "field": "desc", "required": false, "meaning": "Note about the device" },
         { "field": "macAddr", "required": false, "meaning": "MAC address reported by the device" },
         { "field": "source", "required": true, "meaning": "What the hub talks to; see [Source](#source)" },
         { "field": "transportType", "required": true, "meaning": "How it connects; see [Transport type](#transport-type)" },
-        { "field": "model", "required": true, "meaning": "Product model, set by the firmware" },
+        { "field": "manufacturer", "required": false, "meaning": "Maker of the device, as a Zigbee device reports it" },
+        { "field": "model", "required": true, "meaning": "Product model, set by the firmware; `null` until a new Zigbee device has told it" },
         { "field": "fwVersion", "required": true, "meaning": "Firmware version reported by the device; `0.0.0` if unset" },
         { "field": "props", "required": true, "meaning": "Its properties, in order; see [Properties](device-model/properties)" },
         { "field": "acts", "required": true, "meaning": "Its actions, in order; see [Actions](device-model/actions)" }
@@ -39,7 +40,8 @@
       "rows": [
         { "value": "native", "source": "A MEO device, directly" },
         { "value": "esphome", "source": "An ESPHome device, through its native API" },
-        { "value": "ha", "source": "A Home Assistant entity, through the Home Assistant add-on" }
+        { "value": "ha", "source": "A Home Assistant entity, through the Home Assistant add-on" },
+        { "value": "zigbee", "source": "A Zigbee device, through a [radio proxy](mqtt/radio-proxy-messages)" }
       ]
     },
     { "type": "heading", "level": 2, "text": "Transport type" },

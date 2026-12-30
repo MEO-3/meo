@@ -28,7 +28,7 @@
     {
       "type": "image",
       "src": "images/topics.svg",
-      "alt": "Topics start with meo/v1, then device and its ID, or hub and its ID followed by proxy and its ID."
+      "alt": "Topics start with meo/v1, then elm and the ID of a device, or hub and its ID followed by proxy and its ID."
     },
     {
       "type": "table",
@@ -40,9 +40,9 @@
         { "key": "retained", "title": "Retained" }
       ],
       "rows": [
-        { "topic": "meo/v1/device/{devId}/req", "from": "Hub", "to": "Device", "retained": false },
-        { "topic": "meo/v1/device/{devId}/res", "from": "Device", "to": "Hub", "retained": false },
-        { "topic": "meo/v1/device/{devId}/notify", "from": "Device", "to": "Hub", "retained": false },
+        { "topic": "meo/v1/elm/{elmId}/req", "from": "Hub", "to": "Device", "retained": false },
+        { "topic": "meo/v1/elm/{elmId}/res", "from": "Device", "to": "Hub", "retained": false },
+        { "topic": "meo/v1/elm/{elmId}/notify", "from": "Device", "to": "Hub", "retained": false },
         { "topic": "meo/v1/hub/{hubId}/proxy/{proxyId}/state", "from": "Radio proxy", "to": "Hub", "retained": true },
         { "topic": "meo/v1/hub/{hubId}/proxy/{proxyId}/zigbee/req", "from": "Hub", "to": "Radio proxy", "retained": false },
         { "topic": "meo/v1/hub/{hubId}/proxy/{proxyId}/zigbee/res", "from": "Radio proxy", "to": "Hub", "retained": false },
@@ -59,7 +59,7 @@
       "id": "ids",
       "columns": [{ "key": "id", "title": "ID", "code": true }, { "key": "meaning", "title": "Meaning" }],
       "rows": [
-        { "id": "{devId}", "meaning": "The ID the hub gave the device when it was added: a UUID in lowercase with hyphens" },
+        { "id": "{elmId}", "meaning": "A number from `1` to `65535` without leading zeros, unique within the hub. The hub gives it when the device is added, and never uses it again" },
         { "id": "{hubId}", "meaning": "The ID of the hub: a UUID in lowercase with hyphens. It stays the same when the hub moves to another computer" },
         { "id": "{proxyId}", "meaning": "A number from `1` to `65535` without leading zeros, unique within the hub. The hub gives it at setup; `0` means none is set" }
       ]

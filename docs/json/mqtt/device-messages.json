@@ -16,7 +16,7 @@
       "text": "The examples are for a lamp whose property `0` is a switch and property `1` a brightness. See [Position is the address](device-model/overview)."
     },
     { "type": "heading", "level": 2, "text": "Requests" },
-    { "type": "text", "text": "Topic: `meo/v1/device/{devId}/req`, from hub to device." },
+    { "type": "text", "text": "Topic: `meo/v1/elm/{elmId}/req`, from hub to device." },
     {
       "type": "code",
       "title": "Read the brightness",
@@ -67,7 +67,7 @@
       ]
     },
     { "type": "heading", "level": 2, "text": "Replies" },
-    { "type": "text", "text": "Topic: `meo/v1/device/{devId}/res`, from device to hub." },
+    { "type": "text", "text": "Topic: `meo/v1/elm/{elmId}/res`, from device to hub." },
     {
       "type": "code",
       "title": "To a read or write",
@@ -112,7 +112,7 @@
       ]
     },
     { "type": "heading", "level": 2, "text": "Notifications" },
-    { "type": "text", "text": "Topic: `meo/v1/device/{devId}/notify`, from device to hub." },
+    { "type": "text", "text": "Topic: `meo/v1/elm/{elmId}/notify`, from device to hub." },
     {
       "type": "code",
       "title": "The brightness is now 80",
