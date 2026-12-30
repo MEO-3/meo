@@ -52,6 +52,10 @@
         }
       ]
     },
+    {
+      "type": "text",
+      "text": "[How MEO works](getting-started/how-meo-works) shows how they fit together."
+    },
     { "type": "heading", "level": 2, "text": "What is free" },
     {
       "type": "text",
@@ -86,25 +90,6 @@
           "source": "Private"
         }
       ]
-    },
-    { "type": "heading", "level": 2, "text": "How devices connect" },
-    {
-      "type": "text",
-      "text": "Every device belongs to a hub. The hub can be a small computer near the device, or a program on a server, called a virtual hub."
-    },
-    {
-      "type": "image",
-      "src": "images/how-it-connects.svg",
-      "alt": "Devices reach a hub over Wi-Fi. They reach a virtual hub through a radio proxy and MEO Cloud."
-    },
-    {
-      "type": "text",
-      "text": "A hub near your devices keeps working without the internet. A virtual hub needs the internet, but no computer at home."
-    },
-    {
-      "type": "note",
-      "style": "tip",
-      "text": "In topics and certificates, a hub is called a node."
     },
     { "type": "heading", "level": 2, "text": "How a device is described" },
     {

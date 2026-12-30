@@ -1,0 +1,208 @@
+{
+  "title": "How MEO works",
+  "description": "What each part does, and what happens when you turn on a lamp.",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "A hub is the center of MEO. It finds your devices, remembers them and controls them. Everything else talks to the hub, not to the devices."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Two kinds of hub"
+    },
+    {
+      "type": "text",
+      "text": "Every device belongs to one hub. The hub is either a small computer near the device, or a program on a server, called a virtual hub."
+    },
+    {
+      "type": "image",
+      "src": "images/how-it-connects.svg",
+      "alt": "Devices reach a hub over Wi-Fi. They reach a virtual hub through a radio proxy and MEO Cloud."
+    },
+    {
+      "type": "table",
+      "columns": [
+        {
+          "key": "what",
+          "title": "Question"
+        },
+        {
+          "key": "home",
+          "title": "Hub near your devices"
+        },
+        {
+          "key": "virtual",
+          "title": "Virtual hub"
+        }
+      ],
+      "rows": [
+        {
+          "what": "Who runs it",
+          "home": "You, on your own hardware",
+          "virtual": "The MEO team, on a server"
+        },
+        {
+          "what": "What you need",
+          "home": "A Raspberry Pi, NanoPi or similar",
+          "virtual": "A radio proxy and a MEO account"
+        },
+        {
+          "what": "How it reaches devices",
+          "home": "Directly, over Wi-Fi",
+          "virtual": "Through the radio proxy, over the internet"
+        },
+        {
+          "what": "Without the internet",
+          "home": "Keeps working",
+          "virtual": "Can't reach the devices"
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "style": "note",
+      "text": "Virtual hubs can't control devices yet. For now they only see whether their radio proxies are online."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Add a device"
+    },
+    {
+      "type": "text",
+      "text": "This is how a hub near your devices adds a new one:"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "The hub finds it",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A new device makes itself known over Bluetooth."
+            }
+          ]
+        },
+        {
+          "title": "The hub reads what it is",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The device sends its [device info](device-model/device-info): its model, and which properties and actions it has."
+            }
+          ]
+        },
+        {
+          "title": "The hub gives it a network",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "It sends the name and password of your Wi-Fi, an ID for the device and its own address. From then on the two talk over Wi-Fi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Turn on a lamp"
+    },
+    {
+      "type": "image",
+      "src": "images/turn-on-a-lamp.svg",
+      "alt": "The app asks the hub to turn the lamp on. The hub sets the switch of the lamp to 1. The lamp confirms it to the hub, and the hub tells the app."
+    },
+    {
+      "type": "text",
+      "text": "The hub sends the lamp a request and waits up to 5 seconds for its answer, so the app hears what really happened. If you turn the lamp on by hand, it tells the hub by itself. See [Device messages](mqtt/device-messages)."
+    },
+    {
+      "type": "note",
+      "style": "note",
+      "text": "The hub can't be reached by apps on the network yet. For now, only programs on the same computer can use it."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "When the internet is down"
+    },
+    {
+      "type": "list",
+      "items": [
+        "A hub near your devices works as usual, and can add new devices. It only needs your Wi-Fi.",
+        "A virtual hub can't reach your devices. The radio proxy keeps their Zigbee network running, but it doesn't save messages for later.",
+        "When the connection is back, the virtual hub reads the values it needs again."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Who can reach what"
+    },
+    {
+      "type": "table",
+      "columns": [
+        {
+          "key": "who",
+          "title": "Who"
+        },
+        {
+          "key": "can",
+          "title": "Can reach"
+        }
+      ],
+      "rows": [
+        {
+          "who": "You, with your account",
+          "can": "Your own virtual hubs"
+        },
+        {
+          "who": "A virtual hub",
+          "can": "Its own radio proxies and the devices behind them"
+        },
+        {
+          "who": "A radio proxy",
+          "can": "Its own hub"
+        },
+        {
+          "who": "Anyone on the network of a hub near your devices",
+          "can": "The messages of that hub, because its broker has no sign-in yet"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Virtual hubs and radio proxies prove who they are with a certificate, and their connection to MEO Cloud is encrypted. See [Topics and access](mqtt/topics-and-access)."
+    },
+    {
+      "type": "note",
+      "style": "tip",
+      "text": "In topics and certificates, a hub is called a node."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Next steps"
+    },
+    {
+      "type": "cards",
+      "items": [
+        {
+          "icon": "code",
+          "title": "How devices are described",
+          "text": "Learn what properties and actions are.",
+          "page": "device-model/overview"
+        },
+        {
+          "icon": "board",
+          "title": "Flash a board",
+          "text": "Put MEO on a radio proxy and give it its settings.",
+          "page": "getting-started/flash-a-board"
+        }
+      ]
+    }
+  ]
+}
