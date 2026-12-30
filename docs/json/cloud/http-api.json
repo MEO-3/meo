@@ -90,7 +90,7 @@
       "type": "code",
       "title": "Reply 200",
       "language": "json",
-      "text": "{\n  \"id\": \"ace7bc21-cbc6-4962-bc41-e216a7dbc7be\",\n  \"name\": \"Binh\",\n  \"email\": \"binh@example.com\"\n}"
+      "text": "{\n  \"id\": \"ace7bc21-cbc6-4962-bc41-e216a7dbc7be\",\n  \"name\": \"Binh\",\n  \"email\": \"binh@example.com\",\n  \"isAdmin\": false\n}"
     },
     { "type": "heading", "level": 2, "text": "Errors" },
     { "type": "text", "text": "An error has a message that says what went wrong:" },
