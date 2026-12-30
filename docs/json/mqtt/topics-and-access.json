@@ -91,9 +91,15 @@
       "items": [
         {
           "icon": "hub",
-          "title": "Connect to the broker",
-          "text": "Send your first message with your certificate.",
-          "page": "guides/connect-to-broker"
+          "title": "Device messages",
+          "text": "Read, change and watch a device.",
+          "page": "mqtt/device-messages"
+        },
+        {
+          "icon": "board",
+          "title": "Radio proxy messages",
+          "text": "Reach Zigbee devices from a hub.",
+          "page": "mqtt/radio-proxy-messages"
         }
       ]
     }

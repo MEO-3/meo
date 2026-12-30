@@ -23,15 +23,15 @@
         },
         {
           "icon": "hub",
-          "title": "Connect a hub",
-          "text": "Get a hub or a radio proxy talking to MEO Cloud.",
-          "page": "guides/connect-to-broker"
+          "title": "How MEO works",
+          "text": "What each part does, and what happens when you turn on a lamp.",
+          "page": "getting-started/how-meo-works"
         },
         {
-          "icon": "app",
-          "title": "Build an app",
-          "text": "Let people sign in with their MEO account.",
-          "page": "guides/sign-in-from-your-app"
+          "icon": "code",
+          "title": "How devices are described",
+          "text": "Learn what properties and actions are.",
+          "page": "device-model/overview"
         }
       ]
     },
@@ -51,10 +51,6 @@
           "does": "Holds your account, and carries messages between hubs and radio proxies"
         }
       ]
-    },
-    {
-      "type": "text",
-      "text": "[How MEO works](getting-started/how-meo-works) shows how they fit together."
     },
     { "type": "heading", "level": 2, "text": "What is free" },
     {

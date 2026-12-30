@@ -8,7 +8,6 @@
         "getting-started/flash-a-board"
       ]
     },
-    { "title": "Guides", "pages": ["guides/connect-to-broker", "guides/sign-in-from-your-app"] },
     {
       "title": "Device model",
       "pages": [
@@ -21,7 +20,6 @@
     {
       "title": "MQTT",
       "pages": ["mqtt/topics-and-access", "mqtt/device-messages", "mqtt/radio-proxy-messages"]
-    },
-    { "title": "Cloud", "pages": ["cloud/http-api"] }
+    }
   ]
 }

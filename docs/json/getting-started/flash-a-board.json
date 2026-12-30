@@ -17,7 +17,7 @@
       "items": [
         "An M5Stack NanoC6, and a USB cable that carries data.",
         "Git, and uv, which gets everything else the scripts need. Install them from git-scm.com and docs.astral.sh/uv.",
-        "The address of the broker, `ca.crt`, `client.crt` and `client.key`, from whoever runs your MEO Cloud. The certificate must be made for a radio proxy."
+        "The address of the broker, `ca.crt`, `client.crt` and `client.key`, from the MEO team. The certificate must be made for a radio proxy."
       ]
     },
     { "type": "heading", "level": 2, "text": "Flash it" },
@@ -119,9 +119,9 @@
       "items": [
         {
           "icon": "hub",
-          "title": "Connect to the broker",
-          "text": "Send your first message through MEO Cloud.",
-          "page": "guides/connect-to-broker"
+          "title": "Topics and access",
+          "text": "Which topics the proxy uses, and who can reach them.",
+          "page": "mqtt/topics-and-access"
         },
         {
           "icon": "board",

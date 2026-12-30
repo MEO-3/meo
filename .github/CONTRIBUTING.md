@@ -5,5 +5,5 @@ This is the MEO 3 docs, specs and release packaging. The workspace is made of in
 
 ## What belongs here
 
-Everything here is public. It holds guides, the device model, the MQTT messages and the HTTP API for
-users, each described only once. How we run or manage MEO Cloud stays in its private repo.
+Everything here is public. It holds guides, the device model and the MQTT messages, each
+described only once. The APIs of MEO Cloud and how we run it stay in its private repo.
