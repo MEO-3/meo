@@ -56,8 +56,9 @@ Proxy → hub, not retained. Echoes `seq`:
 {"seq": 3, "ok": false, "error": 3}
 ```
 
-For `op` `3`, `ok` means the device received the frame. Its answer, if any, is a `message` event.
-The proxy takes one frame at a time per device, endpoint and cluster, and answers `4` to another.
+For `op` `3`, `ok` means the device received the frame. Its answer, if any, is a `message`
+notification. The proxy takes one frame at a time per device, endpoint and cluster, and answers `4`
+to another.
 
 | `error` | Meaning                               |
 |---------|---------------------------------------|
@@ -66,7 +67,7 @@ The proxy takes one frame at a time per device, endpoint and cluster, and answer
 | `3`     | The device did not confirm receipt    |
 | `4`     | The proxy is busy or its radio failed |
 
-### `meo/v1/node/{nodeId}/proxy/{proxyId}/zigbee/event`
+### `meo/v1/node/{nodeId}/proxy/{proxyId}/zigbee/notify`
 
 Proxy → hub, not retained.
 
@@ -81,5 +82,5 @@ answers ZCL commands.
 
 ## Lost connection
 
-Requests and events are never queued or replayed. After a reconnect, the hub reads the values it
-needs again.
+Requests and notifications are never queued or replayed. After a reconnect, the hub reads the
+values it needs again.
