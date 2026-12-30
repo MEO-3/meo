@@ -1,0 +1,118 @@
+{
+  "title": "Properties",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Part of the common device model: every hub integration maps its devices to it."
+    },
+    {
+      "type": "text",
+      "text": "A property is a value the device holds or, with notify-only access, something that happens on the device."
+    },
+    {
+      "type": "text",
+      "text": "Each entry in `props` is a pair of a [property type](#property-type) number and an [access](#access) mask, e.g. `\"props\": [[1, 7], [20, 5]]`. A property is identified by its index in `props`. Its value is a signed 16-bit integer."
+    },
+    { "type": "heading", "level": 2, "text": "Access" },
+    {
+      "type": "table",
+      "id": "access-bits",
+      "columns": [{ "key": "bit", "title": "Bit", "code": true }, { "key": "access", "title": "Access" }],
+      "rows": [
+        { "bit": 1, "access": "read" },
+        { "bit": 2, "access": "write" },
+        { "bit": 4, "access": "notify: the device pushes it" }
+      ]
+    },
+    { "type": "text", "text": "Bits are added:" },
+    {
+      "type": "table",
+      "id": "access-masks",
+      "columns": [{ "key": "mask", "title": "Mask", "code": true }, { "key": "meaning", "title": "Meaning" }],
+      "rows": [
+        { "mask": 1, "meaning": "read-only state" },
+        { "mask": 3, "meaning": "read/write state" },
+        { "mask": 5, "meaning": "read-only state, pushed on change" },
+        { "mask": 7, "meaning": "read/write state, pushed on change" },
+        { "mask": 4, "meaning": "event: holds no state; each push is something that happened" }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "`2` and `6` are invalid: a write needs read; use an [action](reference/actions) instead. A device declares at most the access its type allows, e.g. a read-only `switch` is `5`."
+    },
+    { "type": "heading", "level": 2, "text": "Property type" },
+    {
+      "type": "text",
+      "text": "Real value = `value` × scale. Min and max limit the raw `value`. Access is the most the type allows."
+    },
+    {
+      "type": "text",
+      "text": "Each category owns a block of ten numbers (general `0`–`9`, light `10`–`19`, …); a new type takes the next free number in its block."
+    },
+    {
+      "type": "table",
+      "id": "property-types",
+      "columns": [
+        { "key": "value", "title": "Value", "code": true },
+        { "key": "type", "title": "Type", "code": true },
+        { "key": "category", "title": "Category" },
+        { "key": "min", "title": "Min", "code": true },
+        { "key": "max", "title": "Max", "code": true },
+        { "key": "unit", "title": "Unit", "code": true },
+        { "key": "scale", "title": "Scale" },
+        { "key": "access", "title": "Access", "code": true }
+      ],
+      "rows": [
+        { "value": 0, "type": "generic", "category": "general", "min": -32768, "max": 32767, "unit": null, "scale": 1, "access": 7 },
+        { "value": 1, "type": "switch", "category": "general", "min": 0, "max": 1, "unit": null, "scale": 1, "access": 7 },
+        { "value": 2, "type": "button", "category": "general", "min": 1, "max": 3, "unit": null, "scale": 1, "access": 4 },
+        { "value": 10, "type": "brightness", "category": "light", "min": 0, "max": 100, "unit": "%", "scale": 1, "access": 7 },
+        { "value": 11, "type": "hue", "category": "light", "min": 0, "max": 360, "unit": "deg", "scale": 1, "access": 7 },
+        { "value": 12, "type": "saturation", "category": "light", "min": 0, "max": 100, "unit": "%", "scale": 1, "access": 7 },
+        { "value": 13, "type": "color_temp", "category": "light", "min": 1000, "max": 10000, "unit": "K", "scale": 1, "access": 7 },
+        { "value": 20, "type": "temperature", "category": "climate", "min": -32768, "max": 32767, "unit": "Cel", "scale": 0.01, "access": 5 },
+        { "value": 21, "type": "humidity", "category": "climate", "min": 0, "max": 10000, "unit": "%RH", "scale": 0.01, "access": 5 },
+        { "value": 22, "type": "pressure", "category": "climate", "min": 0, "max": 32767, "unit": "hPa", "scale": 0.1, "access": 5 },
+        { "value": 23, "type": "setpoint", "category": "climate", "min": -32768, "max": 32767, "unit": "Cel", "scale": 0.01, "access": 7 },
+        { "value": 30, "type": "illuminance", "category": "environment", "min": 0, "max": 32767, "unit": "lx", "scale": 10, "access": 5 },
+        { "value": 31, "type": "soil_moisture", "category": "environment", "min": 0, "max": 100, "unit": "%", "scale": 1, "access": 5 },
+        { "value": 32, "type": "co2", "category": "environment", "min": 0, "max": 10000, "unit": "ppm", "scale": 1, "access": 5 },
+        { "value": 33, "type": "pm25", "category": "environment", "min": 0, "max": 1000, "unit": "ug/m3", "scale": 1, "access": 5 },
+        { "value": 34, "type": "pm10", "category": "environment", "min": 0, "max": 1000, "unit": "ug/m3", "scale": 1, "access": 5 },
+        { "value": 40, "type": "motion", "category": "presence", "min": 0, "max": 1, "unit": null, "scale": 1, "access": 5 },
+        { "value": 41, "type": "contact", "category": "presence", "min": 0, "max": 1, "unit": null, "scale": 1, "access": 5 },
+        { "value": 42, "type": "occupancy", "category": "presence", "min": 0, "max": 1, "unit": null, "scale": 1, "access": 5 },
+        { "value": 50, "type": "angle", "category": "position", "min": 0, "max": 360, "unit": "deg", "scale": 1, "access": 7 },
+        { "value": 51, "type": "speed", "category": "position", "min": -100, "max": 100, "unit": "%", "scale": 1, "access": 7 },
+        { "value": 52, "type": "distance", "category": "position", "min": 0, "max": 32767, "unit": "mm", "scale": 1, "access": 5 },
+        { "value": 60, "type": "volume", "category": "sound", "min": 0, "max": 100, "unit": "%", "scale": 1, "access": 7 },
+        { "value": 61, "type": "sound_level", "category": "sound", "min": 0, "max": 140, "unit": "dB", "scale": 1, "access": 5 },
+        { "value": 70, "type": "battery", "category": "power", "min": 0, "max": 100, "unit": "%", "scale": 1, "access": 5 },
+        { "value": 71, "type": "voltage", "category": "power", "min": 0, "max": 32767, "unit": "V", "scale": 0.01, "access": 5 },
+        { "value": 72, "type": "current", "category": "power", "min": -32768, "max": 32767, "unit": "A", "scale": 0.001, "access": 5 },
+        { "value": 73, "type": "power", "category": "power", "min": -32768, "max": 32767, "unit": "W", "scale": 1, "access": 5 },
+        { "value": 74, "type": "frequency", "category": "power", "min": 0, "max": 32767, "unit": "Hz", "scale": 0.01, "access": 5 },
+        { "value": 80, "type": "smoke", "category": "safety", "min": 0, "max": 1, "unit": null, "scale": 1, "access": 5 },
+        { "value": 81, "type": "gas", "category": "safety", "min": 0, "max": 1, "unit": null, "scale": 1, "access": 5 },
+        { "value": 82, "type": "water_leak", "category": "safety", "min": 0, "max": 1, "unit": null, "scale": 1, "access": 5 }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "A measured value and its target are separate types, e.g. `temperature` and `setpoint`."
+    },
+    { "type": "text", "text": "Values with a meaning:" },
+    {
+      "type": "list",
+      "items": [
+        "`switch`, `motion`: `1` is on / motion detected.",
+        "`contact`: `1` is open, `0` closed.",
+        "`occupancy`: `1` while someone is present, even if still.",
+        "`smoke`, `gas`, `water_leak`: `1` is detected.",
+        "`button`: `1` single press, `2` double press, `3` long press.",
+        "`speed`: the sign is the direction; negative is reverse."
+      ]
+    }
+  ]
+}

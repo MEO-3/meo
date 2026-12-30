@@ -19,9 +19,22 @@ make build   # meo-edge release binary for the host arch, via `cross`
 
 ## Docs
 
-- [docs/specs/specs__dev_info.md](docs/specs/specs__dev_info.md) — device info
-- [docs/specs/specs__dev_prop.md](docs/specs/specs__dev_prop.md) — device properties
-- [docs/specs/specs__dev_act.md](docs/specs/specs__dev_act.md) — device actions
-- [docs/specs/meo/specs__radio_proxy.md](docs/specs/meo/specs__radio_proxy.md) — radio proxy to hub MQTT
-- [docs/specs/meo/specs__device_mqtt.md](docs/specs/meo/specs__device_mqtt.md) — edge to device MQTT
+- [docs/json/](docs/json/) — the platform docs and specs, shown in MEO Studio
 - [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md) — project layout and conventions
+
+### Write docs
+
+Studio shows what is on `main`. `docs/json/index.json` lists the sections and their pages; a page is
+the file with that path, a `title` and a list of `blocks`:
+
+| `type`    | Fields                                                                     |
+|-----------|----------------------------------------------------------------------------|
+| `heading` | `level` (`2` or `3`), `text`                                               |
+| `text`    | `text`                                                                     |
+| `list`    | `items`                                                                    |
+| `code`    | `language`, `text`                                                         |
+| `table`   | `columns` (`key`, `title`, `code` for code style), `rows`, optional `id`   |
+
+Text can hold Markdown code and links. Link to a page by its path, `[Actions](reference/actions)`,
+or to a heading on the same page, `[Access](#access)`. Apps can read table rows as data, so keep
+numbers as numbers.

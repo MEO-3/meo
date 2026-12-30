@@ -1,0 +1,37 @@
+{
+  "title": "Sign in from your app",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Your app signs a user in once, keeps the token it gets, and sends that token with every request. Every address and field is listed in [Cloud API](reference/cloud-api)."
+    },
+    { "type": "heading", "level": 2, "text": "1. Get a token" },
+    {
+      "type": "code",
+      "language": "bash",
+      "text": "curl https://<cloud>/auth/login \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"email\": \"binh@example.com\", \"password\": \"<password>\"}'"
+    },
+    { "type": "code", "language": "json", "text": "{ \"accessToken\": \"<token>\" }" },
+    { "type": "heading", "level": 2, "text": "2. Use it" },
+    {
+      "type": "code",
+      "language": "bash",
+      "text": "curl https://<cloud>/users/me -H 'Authorization: Bearer <token>'"
+    },
+    { "type": "heading", "level": 2, "text": "3. Keep it safe" },
+    {
+      "type": "list",
+      "items": [
+        "Store the token in the system's keychain, not in a plain file.",
+        "Never store the password.",
+        "A token lasts 30 days. When a request returns `401`, ask the user to sign in again.",
+        "When the user signs out, call `POST /auth/logout`, then delete the token."
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Web pages" },
+    {
+      "type": "text",
+      "text": "A page in a browser can't call the API from another site: the server doesn't allow it. Call it from a desktop or mobile app, or from your own server."
+    }
+  ]
+}

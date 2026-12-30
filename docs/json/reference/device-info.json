@@ -1,0 +1,61 @@
+{
+  "title": "Device info",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Part of the common device model: every hub integration maps its devices to it."
+    },
+    { "type": "heading", "level": 2, "text": "Device info field" },
+    {
+      "type": "table",
+      "id": "fields",
+      "columns": [
+        { "key": "field", "title": "Field", "code": true },
+        { "key": "required", "title": "Required" },
+        { "key": "meaning", "title": "Meaning" }
+      ],
+      "rows": [
+        { "field": "devId", "required": true, "meaning": "Stable unique identity, assigned at provisioning; never renamed or reused" },
+        { "field": "name", "required": false, "meaning": "Human label given by the user; free text, may change" },
+        { "field": "desc", "required": false, "meaning": "Free-text note about the device" },
+        { "field": "macAddr", "required": false, "meaning": "Hardware MAC address reported by the device" },
+        { "field": "source", "required": true, "meaning": "Who the edge talks to for this device; see [Source](#source)" },
+        { "field": "transportType", "required": true, "meaning": "Physical link of the device; see [Transport type](#transport-type)" },
+        { "field": "model", "required": true, "meaning": "Product model set by the firmware" },
+        { "field": "fwVersion", "required": true, "meaning": "Firmware version reported by the device; `0.0.0` if unset" },
+        { "field": "props", "required": true, "meaning": "Ordered list of the device's property types and access; see [Property](reference/properties)" },
+        { "field": "acts", "required": true, "meaning": "Ordered list of the device's action types; see [Action](reference/actions)" }
+      ]
+    },
+    { "type": "heading", "level": 3, "text": "Source" },
+    {
+      "type": "table",
+      "id": "sources",
+      "columns": [{ "key": "value", "title": "Value", "code": true }, { "key": "source", "title": "Source" }],
+      "rows": [
+        { "value": "native", "source": "MEO device, talking to the edge directly" },
+        { "value": "esphome", "source": "ESPHome device, through its native API" },
+        { "value": "ha", "source": "Home Assistant entity, through the HA addon" }
+      ]
+    },
+    { "type": "heading", "level": 3, "text": "Transport type" },
+    {
+      "type": "table",
+      "id": "transport-types",
+      "columns": [
+        { "key": "value", "title": "Value", "code": true },
+        { "key": "transport", "title": "Transport" }
+      ],
+      "rows": [
+        { "value": 0, "transport": "Generic (unknown)" },
+        { "value": 1, "transport": "Wi-Fi LAN" },
+        { "value": 2, "transport": "BLE" },
+        { "value": 3, "transport": "Zigbee" },
+        { "value": 4, "transport": "LoRa" },
+        { "value": 5, "transport": "Matter" },
+        { "value": 20, "transport": "RS485" },
+        { "value": 21, "transport": "RS232" }
+      ]
+    }
+  ]
+}

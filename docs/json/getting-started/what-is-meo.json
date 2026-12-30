@@ -1,0 +1,48 @@
+{
+  "title": "What is MEO?",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "MEO (\"Make Everything Online\") is an IoT platform for STEAM education. It is local-first: your devices are managed by a hub near them, and keep working without the internet."
+    },
+    { "type": "heading", "level": 2, "text": "The parts" },
+    {
+      "type": "table",
+      "columns": [{ "key": "part", "title": "Part" }, { "key": "does", "title": "What it does" }],
+      "rows": [
+        { "part": "Device", "does": "Senses or does something, such as a lamp, a button or a thermometer" },
+        { "part": "Hub", "does": "Adds, controls and watches the devices around it" },
+        { "part": "Radio proxy", "does": "Lends its radio to a hub that has none" },
+        { "part": "MEO Cloud", "does": "Holds your account, and carries messages between hubs and radio proxies" },
+        { "part": "MEO Studio", "does": "This app: the place to build for all of them" }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "A hub usually runs on a small computer, such as a Raspberry Pi or a NanoPi. A hub can also be virtual: a program on a server, which reaches Zigbee devices through a radio proxy."
+    },
+    { "type": "text", "text": "In topics and certificates, a hub is called a node." },
+    { "type": "heading", "level": 2, "text": "How a device is described" },
+    {
+      "type": "text",
+      "text": "Every device, whatever its brand or radio, is described in the same way:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Properties are values you can read, change or watch, such as brightness. See [Properties](reference/properties).",
+        "Actions are things you ask it to do. See [Actions](reference/actions).",
+        "Device info says what it is and how it connects. See [Device info](reference/device-info)."
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Where to start" },
+    {
+      "type": "list",
+      "items": [
+        "To make something with a board, [set up Studio](getting-started/set-up-studio).",
+        "To connect a hub or a radio proxy, read [Connect to the broker](guides/connect-to-broker).",
+        "To build an app on MEO Cloud, read [Sign in from your app](guides/sign-in-from-your-app)."
+      ]
+    }
+  ]
+}

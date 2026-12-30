@@ -1,0 +1,20 @@
+{
+  "sections": [
+    {
+      "title": "Getting started",
+      "pages": ["getting-started/what-is-meo", "getting-started/set-up-studio"]
+    },
+    { "title": "Guides", "pages": ["guides/connect-to-broker", "guides/sign-in-from-your-app"] },
+    {
+      "title": "Reference",
+      "pages": [
+        "reference/cloud-api",
+        "reference/device-info",
+        "reference/properties",
+        "reference/actions",
+        "reference/device-mqtt",
+        "reference/radio-proxy"
+      ]
+    }
+  ]
+}

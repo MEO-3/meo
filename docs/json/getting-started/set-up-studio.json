@@ -1,0 +1,28 @@
+{
+  "title": "Set up Studio",
+  "blocks": [
+    { "type": "heading", "level": 2, "text": "1. Sign in" },
+    {
+      "type": "text",
+      "text": "Create an account, or sign in with the one you have. The first time needs an internet connection. After that, Studio also opens offline."
+    },
+    {
+      "type": "text",
+      "text": "Your account name is at the bottom of the sidebar. Click it to sign out."
+    },
+    { "type": "heading", "level": 2, "text": "2. Connect a board" },
+    {
+      "type": "text",
+      "text": "Plug the board into your computer with a USB cable, then open Boards. The board appears within a second or two, with its port and serial number."
+    },
+    { "type": "heading", "level": 2, "text": "If the board doesn't appear" },
+    {
+      "type": "list",
+      "items": [
+        "Try another cable. Some USB cables only charge, and carry no data.",
+        "Plug it straight into the computer, not through a USB hub.",
+        "Check for a driver. Some boards use a USB chip that needs one on Windows or macOS. The board's maker says which."
+      ]
+    }
+  ]
+}

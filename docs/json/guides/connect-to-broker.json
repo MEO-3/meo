@@ -1,0 +1,62 @@
+{
+  "title": "Connect to the broker",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Hubs and radio proxies talk through MEO Cloud's MQTT broker. It has no passwords: a client proves who it is with a certificate."
+    },
+    { "type": "heading", "level": 2, "text": "What you need" },
+    { "type": "text", "text": "Ask whoever runs your MEO Cloud for:" },
+    {
+      "type": "list",
+      "items": [
+        "the broker's address and port",
+        "`ca.crt`, to check that the broker is the real one",
+        "`client.crt` and `client.key`, made for your hub or radio proxy"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Keep `client.key` secret. Anyone who has it can act as your device."
+    },
+    { "type": "heading", "level": 2, "text": "Your name decides your topics" },
+    {
+      "type": "text",
+      "text": "The name in the certificate is also your MQTT client ID. The broker refuses any other ID."
+    },
+    {
+      "type": "table",
+      "columns": [
+        { "key": "client", "title": "Client" },
+        { "key": "name", "title": "Name", "code": true },
+        { "key": "topics", "title": "Topics it may use", "code": true }
+      ],
+      "rows": [
+        { "client": "Hub", "name": "{nodeId}", "topics": "meo/v1/node/{nodeId}/#" },
+        { "client": "Radio proxy", "name": "{nodeId}:{proxyId}", "topics": "meo/v1/node/{nodeId}/proxy/{proxyId}/#" }
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Try it" },
+    { "type": "text", "text": "With the Mosquitto command line tools, send a message as a hub:" },
+    {
+      "type": "code",
+      "language": "bash",
+      "text": "node=<nodeId>\nmosquitto_pub -h <broker> -p <port> -i \"$node\" \\\n  --cafile ca.crt --cert client.crt --key client.key \\\n  -t \"meo/v1/node/$node/test\" -m hello -q 1 -V 5"
+    },
+    { "type": "text", "text": "No output means it worked." },
+    { "type": "heading", "level": 2, "text": "If it fails" },
+    {
+      "type": "table",
+      "columns": [{ "key": "message", "title": "What you see" }, { "key": "reason", "title": "Likely reason" }],
+      "rows": [
+        { "message": "`Not authorized`", "reason": "The client ID isn't the name in the certificate" },
+        { "message": "A TLS or certificate error", "reason": "Wrong `ca.crt`, or a certificate that expired or came from another MEO Cloud" }
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Next" },
+    {
+      "type": "text",
+      "text": "A radio proxy's messages are described in [Radio proxy](reference/radio-proxy)."
+    }
+  ]
+}

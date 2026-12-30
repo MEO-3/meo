@@ -1,0 +1,91 @@
+{
+  "title": "Device MQTT",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "For MEO devices only: the protocol between the edge's `meo` integration and the device firmware."
+    },
+    {
+      "type": "text",
+      "text": "`{devId}` is the [`devId`](reference/device-info) the edge sent the device during provisioning, a lowercase UUID with hyphens. Payloads are JSON."
+    },
+    { "type": "heading", "level": 2, "text": "Edge to device topic." },
+    { "type": "heading", "level": 3, "text": "`meo/v1/device/{devId}/req`" },
+    { "type": "list", "items": ["Direction: edge → device", "Retained: no"] },
+    { "type": "text", "text": "Read the value of a property:" },
+    { "type": "code", "language": "json", "text": "{\"seq\": 3, \"op\": 1, \"prop\": 0}" },
+    { "type": "text", "text": "Write a value to a property:" },
+    {
+      "type": "code",
+      "language": "json",
+      "text": "{\"seq\": 4, \"op\": 2, \"prop\": 0, \"value\": 1}"
+    },
+    { "type": "text", "text": "Invoke an action:" },
+    {
+      "type": "code",
+      "language": "json",
+      "text": "{\"seq\": 5, \"op\": 3, \"act\": 0, \"value\": 3}"
+    },
+    {
+      "type": "list",
+      "items": [
+        "`seq`: non-negative integer chosen by the edge; the device echoes it in the reply.",
+        "`op`: see [Operation](#operation).",
+        "`prop`: index of the property in the device's `props`.",
+        "`act`: index of the action in the device's `acts`.",
+        "`value`: signed 16-bit integer; optional for invoke, `0` when absent."
+      ]
+    },
+    { "type": "text", "text": "A message without a valid `seq` is dropped without a reply." },
+    { "type": "heading", "level": 3, "text": "`meo/v1/device/{devId}/res`" },
+    { "type": "list", "items": ["Direction: device → edge", "Retained: no"] },
+    { "type": "text", "text": "Reply to a read or write; `value` is the property's current value:" },
+    { "type": "code", "language": "json", "text": "{\"seq\": 4, \"ok\": true, \"value\": 1}" },
+    { "type": "text", "text": "Reply to an invoke:" },
+    { "type": "code", "language": "json", "text": "{\"seq\": 5, \"ok\": true}" },
+    { "type": "text", "text": "Error reply; see [Error code](#error-code):" },
+    { "type": "code", "language": "json", "text": "{\"seq\": 4, \"ok\": false, \"error\": 2}" },
+    { "type": "heading", "level": 3, "text": "`meo/v1/device/{devId}/notify`" },
+    { "type": "list", "items": ["Direction: device → edge", "Retained: no"] },
+    {
+      "type": "text",
+      "text": "Value of a property with notify access, sent by the device on its own:"
+    },
+    { "type": "code", "language": "json", "text": "{\"prop\": 1, \"value\": 2345}" },
+    {
+      "type": "text",
+      "text": "With read access it is the property's new value; without, it is an event, e.g. a button press."
+    },
+    { "type": "heading", "level": 2, "text": "Operation" },
+    {
+      "type": "table",
+      "id": "operations",
+      "columns": [
+        { "key": "value", "title": "Value", "code": true },
+        { "key": "op", "title": "Op", "code": true },
+        { "key": "target", "title": "Target", "code": true }
+      ],
+      "rows": [
+        { "value": 1, "op": "read", "target": "prop" },
+        { "value": 2, "op": "write", "target": "prop" },
+        { "value": 3, "op": "invoke", "target": "act" }
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Error code" },
+    {
+      "type": "table",
+      "id": "error-codes",
+      "columns": [
+        { "key": "value", "title": "Value", "code": true },
+        { "key": "error", "title": "Error", "code": true },
+        { "key": "meaning", "title": "Meaning" }
+      ],
+      "rows": [
+        { "value": 1, "error": "bad_request", "meaning": "Missing or invalid `op`, `prop`, `act` or `value`" },
+        { "value": 2, "error": "unknown_index", "meaning": "`prop` or `act` is not an index in `props` or `acts`" },
+        { "value": 3, "error": "handle_failed", "meaning": "The device's handler failed" },
+        { "value": 4, "error": "op_not_supported", "meaning": "The property has no read or write access for this op" }
+      ]
+    }
+  ]
+}
