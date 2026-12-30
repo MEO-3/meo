@@ -16,7 +16,7 @@
       "type": "list",
       "items": [
         "The address of your MEO Cloud. The examples use `https://cloud.example.com`.",
-        "An account. You can create one in Studio.",
+        "An account. You can create one with `POST /auth/register`; see [HTTP API](cloud/http-api).",
         "For the Python examples, the `requests` package: `pip install requests`."
       ]
     },

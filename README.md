@@ -1,20 +1,21 @@
 # meo
 
 The MEO 3 platform specs and release packaging for the gateway. This repo holds no product source:
-it builds the sibling repos. The packaging is being redesigned; for now it only builds the edge
+it builds the sibling repos. The packaging is being redesigned; for now it only builds the hub
 release binary.
 
 ## Contents
 
 - [Quick start](#quick-start)
 - [Docs](#docs)
+- [License](#license)
 
 ## Quick start
 
-With `meo-edge/` checked out next to this repo:
+With `meo-hub/` checked out next to this repo:
 
 ```bash
-make build   # meo-edge release binary for the host arch, via `cross`
+make build   # meo-hub release binary for the host arch, via `cross`
 ```
 
 ## Docs
@@ -46,3 +47,7 @@ folder in Studio's `.env`.
 Text can hold Markdown code and links. Link to a page by its path, `[Actions](device-model/actions)`,
 or to a heading on the same page, `[Access](#access)`. Apps can read table rows as data, so keep
 numbers as numbers.
+
+## License
+
+[CC BY 4.0](LICENSE): use and change the docs, and name MEO as the source.

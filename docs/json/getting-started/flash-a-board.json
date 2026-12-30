@@ -1,0 +1,135 @@
+{
+  "title": "Flash a board",
+  "description": "Put MEO on a radio proxy and give it its settings.",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "The firmware and the scripts that flash it are open source, at `github.com/MEO-3/meo-embedded`."
+    },
+    {
+      "type": "note",
+      "style": "warning",
+      "text": "The firmware is being rewritten and doesn't build at the moment."
+    },
+    { "type": "heading", "level": 2, "text": "Before you start" },
+    {
+      "type": "list",
+      "items": [
+        "An M5Stack NanoC6, and a USB cable that carries data.",
+        "Git, and uv, which gets everything else the scripts need. Install them from git-scm.com and docs.astral.sh/uv.",
+        "The address of the broker, `ca.crt`, `client.crt` and `client.key`, from whoever runs your MEO Cloud. The certificate must be made for a radio proxy."
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Flash it" },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Get the firmware",
+          "blocks": [
+            {
+              "type": "code",
+              "title": "Terminal",
+              "language": "bash",
+              "text": "git clone https://github.com/MEO-3/meo-embedded.git\ncd meo-embedded"
+            }
+          ]
+        },
+        {
+          "title": "Find the port of the board",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Plug the board in. On Linux its port is usually `/dev/ttyACM0`, on Windows something like `COM3`."
+            }
+          ]
+        },
+        {
+          "title": "Build and flash",
+          "blocks": [
+            {
+              "type": "code",
+              "title": "Terminal",
+              "language": "bash",
+              "text": "uv run --script tools/flash.py radio_proxies/c6_m5stack /dev/ttyACM0"
+            },
+            {
+              "type": "text",
+              "text": "The first time takes several minutes, because it downloads about 3 GB of build tools."
+            }
+          ]
+        }
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Give it its settings" },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Write them down",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Put this in a file called `make_config.py`, next to your three certificate files, and fill in the first three values:"
+            },
+            {
+              "type": "code",
+              "title": "make_config.py",
+              "language": "python",
+              "text": "import json\nfrom pathlib import Path\n\nconfig = {\n    \"wifi_ssid\": \"My Wi-Fi\",\n    \"wifi_password\": \"password1\",\n    \"broker_uri\": \"mqtts://broker.example.com:8883\",\n    \"ca_cert\": Path(\"ca.crt\").read_text(),\n    \"client_cert\": Path(\"client.crt\").read_text(),\n    \"client_key\": Path(\"client.key\").read_text(),\n}\nPath(\"config.json\").write_text(json.dumps(config))"
+            },
+            {
+              "type": "text",
+              "text": "Run it in that folder with `uv run make_config.py`, then move `config.json` to the `meo-embedded` folder. The Wi-Fi must be a 2.4 GHz network."
+            }
+          ]
+        },
+        {
+          "title": "Send them to the board",
+          "blocks": [
+            {
+              "type": "code",
+              "title": "Terminal",
+              "language": "bash",
+              "text": "uv run --script tools/config.py radio_proxies/c6_m5stack /dev/ttyACM0 < config.json"
+            },
+            {
+              "type": "note",
+              "style": "warning",
+              "text": "Delete `config.json` afterwards. It holds your Wi-Fi password and private key."
+            }
+          ]
+        },
+        {
+          "title": "Read the log",
+          "blocks": [
+            {
+              "type": "code",
+              "title": "Terminal",
+              "language": "bash",
+              "text": "uvx --from platformio pio device monitor --port /dev/ttyACM0"
+            }
+          ]
+        }
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "Next steps" },
+    {
+      "type": "cards",
+      "items": [
+        {
+          "icon": "hub",
+          "title": "Connect to the broker",
+          "text": "Send your first message through MEO Cloud.",
+          "page": "guides/connect-to-broker"
+        },
+        {
+          "icon": "board",
+          "title": "Radio proxy messages",
+          "text": "Reach Zigbee devices from your hub.",
+          "page": "mqtt/radio-proxy-messages"
+        }
+      ]
+    }
+  ]
+}

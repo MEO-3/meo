@@ -2,7 +2,7 @@
   "sections": [
     {
       "title": "Getting started",
-      "pages": ["getting-started/what-is-meo", "getting-started/set-up-studio"]
+      "pages": ["getting-started/what-is-meo", "getting-started/flash-a-board"]
     },
     { "title": "Guides", "pages": ["guides/connect-to-broker", "guides/sign-in-from-your-app"] },
     {

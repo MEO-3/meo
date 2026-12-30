@@ -16,10 +16,10 @@
       "type": "cards",
       "items": [
         {
-          "icon": "code",
-          "title": "Set up Studio",
-          "text": "Sign in and find your way around.",
-          "page": "getting-started/set-up-studio"
+          "icon": "board",
+          "title": "Flash a board",
+          "text": "Put MEO on a radio proxy and give it its settings.",
+          "page": "getting-started/flash-a-board"
         },
         {
           "icon": "hub",
@@ -49,8 +49,42 @@
         {
           "part": "MEO Cloud",
           "does": "Holds your account, and carries messages between hubs and radio proxies"
+        }
+      ]
+    },
+    { "type": "heading", "level": 2, "text": "What is free" },
+    {
+      "type": "text",
+      "text": "What you run yourself is open source and free. What we run for you will need a subscription."
+    },
+    {
+      "type": "table",
+      "columns": [
+        { "key": "part", "title": "Part" },
+        { "key": "cost", "title": "Cost" },
+        { "key": "source", "title": "Source" }
+      ],
+      "rows": [
+        {
+          "part": "A hub on your own hardware",
+          "cost": "Free, no account needed",
+          "source": "`github.com/MEO-3/meo-hub`"
         },
-        { "part": "MEO Studio", "does": "The app you build all of them with" }
+        {
+          "part": "Firmware for devices and radio proxies",
+          "cost": "Free",
+          "source": "`github.com/MEO-3/meo-embedded`"
+        },
+        {
+          "part": "These docs",
+          "cost": "Free",
+          "source": "`github.com/MEO-3/meo`"
+        },
+        {
+          "part": "MEO Cloud, with virtual hubs we run for you",
+          "cost": "Subscription",
+          "source": "Private"
+        }
       ]
     },
     { "type": "heading", "level": 2, "text": "How devices connect" },
